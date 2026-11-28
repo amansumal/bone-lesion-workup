@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bone Lesion Work-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a tumour board work-up, methodical and quiet
+   IDEA: the structured report a radiologist dictates: describe, then conclude
+   PICTURE: the radiograph, large, then a report form filled in step by step
+   COLOUR and TYPE: one dark reading-room palette; coral lesion outline, teal for agreement; IBM Plex Sans
+   LAYOUT: film on top, report steps under it, answer as a side-by-side comparison */
+:root{color-scheme:dark;--bg:#0f1112;--panel:#181b1d;--line:#272c2f;--ink:#e9ecea;--mute:#9ba3a0;--acc:#ff8a5b;--ok:#3cc9a6;--bad:#ff6b6b;--hard:#f0b14a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(3vw,14px);border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:17px;margin:0;font-weight:700}
+header h1 span{color:var(--acc)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{color:var(--ink);background:#23282b}
+main{max-width:1240px;margin:0 auto;padding:16px max(3vw,14px) 48px}
+.view{display:none}.view.on{display:block}
+h2{font-size:32px;line-height:1.05;margin:8px 0 12px;text-wrap:balance}
+h3{font-size:20px;margin:20px 0 8px}
+p{max-width:70ch}
+.mute{color:var(--mute)}.small{font-size:13px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:#212629;cursor:pointer;font-weight:600}
+button:hover{background:#2a3034}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:#1a0d06;border-color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+select,input[type=number]{min-height:44px;font-size:16px;background:#212629;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.counts{display:flex;gap:14px;font-size:14px;color:var(--mute);margin-left:auto}
+.counts b{color:var(--ink);font-variant-numeric:tabular-nums}
+.stage{position:relative;margin-top:12px;height:clamp(320px,60vh,760px);background:#000;border-radius:14px;border:1px solid var(--line);overflow:auto;display:flex;touch-action:none;cursor:crosshair}
+.fig{position:relative;margin:auto;flex:none}
+.fig img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.empty{margin:auto;text-align:center;padding:24px;color:var(--mute);max-width:52ch}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.tools button{min-width:44px;padding:6px 10px;font-weight:500}
+.tools label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.tools input[type=range]{width:110px;accent-color:var(--acc)}
+.stem{margin:12px 0 0;font-size:18px;font-weight:600}
+.step{margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.step h4{margin:0 0 4px;font-size:15px;color:var(--mute);font-weight:500}
+.row{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:8px 12px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:600;padding-top:10px;font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font-weight:500;min-height:40px;padding:6px 12px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--acc);color:#1a0d06;border-color:var(--acc)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1 1 180px;min-height:52px;font-size:17px}
+.verdict .head{font-size:22px;font-weight:700;line-height:1.25}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.hd{color:var(--hard)}
+.dxline{font-size:17px;margin:6px 0 0}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:#23282b;color:var(--mute);display:inline-block}
+.tag.mal{background:#3a1f1f;color:#ffb3b3}.tag.ben{background:#1c3029;color:#9fe5cf}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .m{font-weight:700;margin-right:4px}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.grades button{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:8px 4px}
+.grades small{font-weight:400;color:var(--mute);font-size:13px;white-space:nowrap}
+.grades button.sug{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+.ref dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:8px 0 0}
+.ref dt{color:var(--mute);font-size:14px}.ref dd{margin:0}
+.meter{height:8px;background:#23282b;border-radius:99px;overflow:hidden;min-width:60px;flex:1}
+.meter i{display:block;height:100%;background:var(--ok)}
+textarea{width:100%;min-height:90px;background:#212629;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+code{background:#23282b;padding:1px 6px;border-radius:6px;font-size:14px}
+.keys{margin-top:10px}
+@media(max-width:600px){h2{font-size:26px}.counts{margin-left:0;width:100%}.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{display:none}.stage{height:54vh}
+  .row{grid-template-columns:minmax(0,1fr)}.row .k{padding-top:0}.ref dl{grid-template-columns:minmax(0,1fr)}.ref dt{margin-top:6px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bone Lesion <span>Work-up</span></h1>
+  <nav>
+    <a href="#study" data-v="study">Study</a>
+    <a href="#progress" data-v="progress">Progress</a>
+    <a href="#reference" data-v="reference">Classic features</a>
+  </nav>
+</header>
+<main>
+<section class="view" id="v-study">
+  <div class="bar">
+    <select id="deckSel" aria-label="Which cases"></select>
+    <div class="counts"><span>New <b id="cNew">0</b></span><span>Due <b id="cDue">0</b></span><span>This session <b id="cDone">0</b></span></div>
+  </div>
+  <div class="stage" id="stage"><div class="empty">Loading cases…</div></div>
+  <div class="tools" id="tools" hidden>
+    <button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button><button id="zFit">Fit</button>
+    <label>Brightness <input type="range" id="bri" min="40" max="200" value="100"></label>
+    <label>Contrast <input type="range" id="con" min="40" max="300" value="100"></label>
+    <button id="inv">Invert</button><button id="clrMark">Clear marks</button>
+  </div>
+  <p class="stem" id="stem" hidden></p>
+  <div id="front" hidden>
+    <div class="step">
+      <h4>1 · Find it. Tap the lesion on the film, or call the film normal.</h4>
+      <div class="actions"><button id="aNormal">No lesion</button><button id="aLesion" class="pri">There's a lesion: describe it</button></div>
+    </div>
+    <div class="step" id="describe" hidden>
+      <h4>2 · Describe it. Pick what you see; skip anything you can't call.</h4>
+      <div id="descRows"></div>
+      <h4 style="margin-top:14px">3 · Commit to a diagnosis</h4>
+      <div class="chips" id="dxChips" role="group" aria-label="Diagnosis"></div>
+      <div class="actions"><button id="aCheck" class="pri" disabled>Check against pathology</button></div>
+    </div>
+  </div>
+  <div id="back" hidden>
+    <div class="step verdict" id="verdict"></div>
+    <div class="grades" id="grades"></div>
+  </div>
+  <p class="keys small mute" id="keys" hidden>Keys: <code>N</code> no lesion, <code>L</code> describe lesion, <code>Enter</code> check, <code>1–4</code> grade, <code>+/−</code> zoom; ctrl + wheel zooms.</p>
+</section>
+
+<section class="view" id="v-progress">
+  <h2>How you're reading</h2>
+  <div class="card">
+    <table class="stack"><thead><tr><th>True diagnosis</th><th class="n">Cases</th><th class="n">Seen</th><th>Diagnosis right</th><th>Benign vs malignant right</th></tr></thead><tbody id="statBody"></tbody></table>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">Settings</h3>
+      <label class="bar">New cases per day <input type="number" id="newPerDay" min="0" max="500" style="width:100px"></label>
+      <p class="small mute">Cases you've already seen come back on their review date and are never capped.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Back up progress</h3>
+      <p class="small mute">Progress is kept in this browser. Copy it to keep it safe or move it to another device.</p>
+      <div class="bar"><button id="copyProg">Copy progress</button><button id="restoreProg">Restore from pasted text</button></div>
+      <textarea id="progText" aria-label="Progress backup text" placeholder="Paste a backup here, then press Restore"></textarea>
+      <p class="small mute" id="progLog"></p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-reference">
+  <h2>Classic features by diagnosis</h2>
+  <p class="mute">The textbook pattern for each diagnosis in the dataset, written as a study summary for this app. Real lesions often break the pattern, and these panels are not a substitute for your own references; check them before relying on them.</p>
+  <div class="grid2 ref" id="refCards"></div>
+  <p class="small mute" id="creditNote"></p>
+</section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY = 864e5, MIN = 6e4;
+
+/* ---------- descriptors and classic features ---------- */
+const DESC = [
+  ['loc', 'Along the bone', ['Epiphysis', 'Metaphysis', 'Diaphysis', 'Intra-articular']],
+  ['pos', 'Across the bone', ['Central', 'Eccentric', 'Cortical', 'Surface']],
+  ['margin', 'Margins', ['Sclerotic rim', 'Well-defined, no rim', 'Ill-defined', 'Moth-eaten', 'Permeative']],
+  ['matrix', 'Matrix', ['None (lytic)', 'Chondroid', 'Osteoid', 'Ground glass', 'Mixed']],
+  ['perio', 'Periosteal reaction', ['None', 'Solid', 'Lamellated', 'Sunburst', 'Codman triangle']],
+  ['overall', 'Overall', ['Non-aggressive', 'Aggressive']],
+];
+const DX = {
+  'osteochondroma': {name:'Osteochondroma', mal:false, age:'10–30; usually found in adolescence', sites:'Around the knee (distal femur, proximal tibia), proximal humerus',
+    want:{loc:['Metaphysis'], pos:['Surface'], margin:['Sclerotic rim','Well-defined, no rim'], matrix:['Chondroid','None (lytic)'], perio:['None'], overall:['Non-aggressive']},
+    text:{loc:'Metaphysis', pos:'Surface: grows out from the bone, pointing away from the joint', margin:'Well defined', matrix:'Cartilage cap may show chondroid calcification', perio:'None'},
+    key:'Cortex and medulla run continuously from the parent bone into the lesion.', watch:'Pain, growth after skeletal maturity or a thick cartilage cap suggest change to chondrosarcoma.'},
+  'multiple osteochondromas': {name:'Multiple osteochondromas', mal:false, age:'Childhood onset; familial (autosomal dominant)', sites:'Knees, proximal humerus, forearm, often both sides',
+    want:{loc:['Metaphysis'], pos:['Surface'], margin:['Sclerotic rim','Well-defined, no rim'], matrix:['Chondroid','None (lytic)'], perio:['None'], overall:['Non-aggressive']},
+    text:{loc:'Metaphysis', pos:'Surface (exostoses)', margin:'Well defined', matrix:'Chondroid in the caps', perio:'None'},
+    key:'Many exostoses with widened, under-tubulated metaphyses; forearm deformity with a short ulna and bowed radius.', watch:'Higher lifetime risk of chondrosarcoma than a solitary osteochondroma.'},
+  'simple bone cyst': {name:'Simple bone cyst', mal:false, age:'5–20; more common in boys', sites:'Proximal humerus, proximal femur; calcaneus in adults',
+    want:{loc:['Metaphysis','Diaphysis'], pos:['Central'], margin:['Sclerotic rim','Well-defined, no rim'], matrix:['None (lytic)'], perio:['None','Solid'], overall:['Non-aggressive']},
+    text:{loc:'Metaphysis next to the physis, moving towards the diaphysis with growth', pos:'Central, mildly expansile', margin:'Well defined, thin sclerotic rim', matrix:'None: lucent', perio:'None unless fractured'},
+    key:'Pathological fracture is common; a "fallen fragment" in the cyst is characteristic.', watch:''},
+  'giant cell tumor': {name:'Giant cell tumour', mal:false, age:'20–40, after the growth plates close', sites:'Distal femur, proximal tibia, distal radius, sacrum',
+    want:{loc:['Epiphysis','Metaphysis'], pos:['Eccentric'], margin:['Well-defined, no rim'], matrix:['None (lytic)'], perio:['None'], overall:['Non-aggressive','Aggressive']},
+    text:{loc:'Epiphysis and metaphysis, reaching the subarticular bone', pos:'Eccentric', margin:'Well defined but no sclerotic rim', matrix:'None: lytic', perio:'Usually none'},
+    key:'Eccentric lytic lesion of a mature skeleton that extends right up to the joint surface.', watch:'Locally aggressive; can break through the cortex, and rarely spreads to the lungs.'},
+  'osteofibroma': {name:'Osteofibroma (fibro-osseous lesion)', mal:false, age:'Usually under 10 for osteofibrous dysplasia', sites:'Anterior tibial shaft, fibula',
+    want:{loc:['Diaphysis'], pos:['Cortical'], margin:['Sclerotic rim'], matrix:['Ground glass','None (lytic)'], perio:['None'], overall:['Non-aggressive']},
+    text:{loc:'Diaphysis', pos:'Intracortical', margin:'Sclerotic, often multiloculated', matrix:'Lucent or ground glass', perio:'None'},
+    key:'BTXRD does not define "osteofibroma". This panel describes osteofibrous dysplasia, the closest common entity, so check it against your references.', watch:'Anterior tibial bowing is common.'},
+  'synovial osteochondroma': {name:'Synovial (osteo)chondromatosis', mal:false, age:'30–50', sites:'Knee, hip, elbow, shoulder',
+    want:{loc:['Intra-articular'], pos:[], margin:[], matrix:['Chondroid'], perio:['None'], overall:['Non-aggressive']},
+    text:{loc:'Within the joint', pos:'Not an intraosseous lesion', margin:'Not applicable', matrix:'Ring-and-arc chondroid calcification in loose bodies', perio:'None'},
+    key:'Many similar-sized calcified or ossified loose bodies within one joint; may erode the adjacent bone. BTXRD labels it "synovial osteochondroma".', watch:''},
+  'other bt': {name:'Other benign tumour', mal:false, age:'Varies', sites:'Varies',
+    want:{overall:['Non-aggressive']}, text:{},
+    key:'BTXRD groups the remaining benign tumours together without naming them, so judge this one on its pattern: a sclerotic or well-defined margin and no or solid periosteal reaction favour a benign lesion.', watch:''},
+  'osteosarcoma': {name:'Osteosarcoma', mal:true, age:'10–25 most often; a second peak after 60', sites:'Distal femur, proximal tibia, proximal humerus',
+    want:{loc:['Metaphysis'], pos:['Central'], margin:['Ill-defined','Moth-eaten','Permeative'], matrix:['Osteoid','Mixed'], perio:['Sunburst','Codman triangle','Lamellated'], overall:['Aggressive']},
+    text:{loc:'Metaphysis', pos:'Central (conventional type)', margin:'Wide zone of transition: moth-eaten or permeative', matrix:'Cloud-like osteoid, often mixed lytic and sclerotic', perio:'Aggressive: sunburst, Codman triangle'},
+    key:'Aggressive metaphyseal lesion making bone, with a soft-tissue mass.', watch:'Image the whole bone for skip lesions, and the chest for metastases.'},
+  'other mt': {name:'Other malignant tumour', mal:true, age:'Use age to narrow it', sites:'Varies',
+    want:{overall:['Aggressive']}, text:{},
+    key:'Malignant tumours other than osteosarcoma, not named in BTXRD. Age narrows the list: Ewing sarcoma in children and young adults, chondrosarcoma in middle age, metastasis and myeloma after 40.', watch:''},
+};
+const DX_ORDER = ['osteochondroma','multiple osteochondromas','simple bone cyst','giant cell tumor','osteofibroma','synovial osteochondroma','other bt','osteosarcoma','other mt'];
+
+/* ---------- storage ---------- */
+const mem = {srs:new Map(), meta:new Map()};
+let db = null;
+function openDB(){
+  return new Promise(res => {
+    try{
+      const r = indexedDB.open('bone-lesion-workup', 1);
+      r.onupgradeneeded = () => { r.result.createObjectStore('srs',{keyPath:'id'}); r.result.createObjectStore('meta'); };
+      r.onsuccess = () => { db = r.result; res(); }; r.onerror = () => res();
+    }catch(e){ res(); }
+  });
+}
+const rq = r => new Promise((ok, bad) => { r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error); });
+async function get(store, key){ if(!db) return mem[store].get(key); return rq(db.transaction(store).objectStore(store).get(key)); }
+async function all(store){ if(!db) return [...mem[store].values()]; return rq(db.transaction(store).objectStore(store).getAll()); }
+async function putMany(store, items){
+  if(!db){ for(const [v,k] of items) mem[store].set(k ?? v.id, v); return; }
+  const t = db.transaction(store,'readwrite'), s = t.objectStore(store);
+  for(const [v,k] of items) k === undefined ? s.put(v) : s.put(v,k);
+  return new Promise((ok,bad) => { t.oncomplete = ok; t.onerror = () => bad(t.error); });
+}
+const put = (store, v, k) => putMany(store, [[v,k]]);
+
+/* ---------- state ---------- */
+let cases = [], srs = new Map(), settings = {newPerDay:25}, newLog = {date:'', n:0}, credit = '';
+let queue = [], cur = null, phase = 'front', marks = [], done = 0, verdictInfo = null, read = {}, dxPick = null;
+let zoom = 1, imgW = 0, imgH = 0, inverted = false;
+const today = () => new Date().toDateString();
+
+async function load(){
+  await openDB();
+  srs = new Map((await all('srs')).map(s => [s.id, s]));
+  settings = Object.assign(settings, await get('meta','settings') || {});
+  newLog = await get('meta','newLog') || newLog;
+  $('newPerDay').value = settings.newPerDay;
+  try{
+    const r = await fetch('btxrd/deck.json', {cache:'no-cache'});
+    if(r.ok){
+      const d = await r.json();
+      if(d.format === 'blw-btxrd-1' && Array.isArray(d.cases)){
+        credit = String(d.credit || '');
+        cases = d.cases.filter(c => c && typeof c.f === 'string' && /^[\w.\-]+$/.test(c.f)).map(c => ({
+          id:String(c.id || c.f), url:'btxrd/img/' + c.f, age:String(c.age ?? ''), sex:String(c.sex || ''),
+          bones:(c.bones || []).map(String), joints:(c.joints || []).map(String), views:(c.views || []).map(String),
+          tumour:!!c.tumour, mal:!!c.malignant, dx:DX[c.dx] ? c.dx : (c.tumour ? (c.malignant ? 'other mt' : 'other bt') : ''),
+          boxes:(c.b || []).filter(b => Array.isArray(b) && b.length === 4).map(b => b.map(Number)),
+          polys:(c.p || []).filter(Array.isArray).map(p => p.map(Number))}));
+      }
+    }
+  }catch(e){}
+  $('creditNote').textContent = credit;
+  buildDeckSelect(); renderRef(); route();
+}
+
+/* ---------- decks ---------- */
+function deckOptions(){
+  if(!cases.length) return [];
+  const t = cases.filter(c => c.tumour);
+  const o = [['all', `All cases (${cases.length})`], ['tumour', `Tumours only (${t.length})`], ['mal', `Malignant only (${t.filter(c => c.mal).length})`]];
+  for(const k of DX_ORDER){ const n = t.filter(c => c.dx === k).length; if(n) o.push(['dx:' + k, `${DX[k].name} (${n})`]); }
+  return o;
+}
+function inDeck(c, key){
+  if(key === 'all') return true; if(key === 'tumour') return c.tumour; if(key === 'mal') return c.mal;
+  return key.startsWith('dx:') && c.dx === key.slice(3);
+}
+function buildDeckSelect(){
+  const sel = $('deckSel'); let prev = null; try{ prev = localStorage.getItem('blw-deck'); }catch(e){}
+  const o = deckOptions();
+  sel.innerHTML = o.map(([k,l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join('');
+  if(o.some(x => x[0] === prev)) sel.value = prev;
+}
+
+/* ---------- scheduling ---------- */
+function nextState(s, g){
+  s = Object.assign({reps:0, ef:2.5, ivl:0, due:0, lapses:0, seen:0, dxOK:0, grpOK:0}, s);
+  const now = Date.now();
+  if(g === 1){ s.reps = 0; s.ivl = 0; s.lapses++; s.ef = Math.max(1.3, s.ef - .2); s.due = now + 10*MIN; return s; }
+  if(s.reps === 0) s.ivl = g === 4 ? 4 : g === 3 ? 2 : 1;
+  else if(s.reps === 1) s.ivl = g === 2 ? 2 : g === 3 ? 4 : 7;
+  else s.ivl = Math.max(s.ivl + 1, Math.round(s.ivl * (g === 2 ? 1.2 : g === 3 ? s.ef : s.ef * 1.3)));
+  s.ef = Math.max(1.3, s.ef + (g === 2 ? -.15 : g === 4 ? .15 : 0));
+  s.reps++; s.due = now + s.ivl * DAY; return s;
+}
+const fmtIvl = s => s.ivl === 0 ? '10 min' : s.ivl === 1 ? '1 day' : s.ivl < 31 ? s.ivl + ' days' : s.ivl < 365 ? Math.round(s.ivl/30) + ' mo' : (s.ivl/365).toFixed(1) + ' yr';
+function shuffle(a){ for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function buildQueue(){
+  if(newLog.date !== today()) newLog = {date:today(), n:0};
+  const key = $('deckSel').value, now = Date.now(), pool = cases.filter(c => inDeck(c, key));
+  const due = pool.filter(c => srs.has(c.id) && srs.get(c.id).due <= now).sort((a,b) => srs.get(a.id).due - srs.get(b.id).due);
+  const fresh = shuffle(pool.filter(c => !srs.has(c.id))).slice(0, Math.max(0, settings.newPerDay - newLog.n));
+  queue = [];
+  while(due.length || fresh.length){ if(due.length) queue.push(due.shift()); if(due.length) queue.push(due.shift()); if(fresh.length) queue.push(fresh.shift()); }
+  updateCounts(); next();
+}
+function updateCounts(){
+  const key = $('deckSel').value, now = Date.now(), pool = cases.filter(c => inDeck(c, key));
+  $('cNew').textContent = Math.min(pool.filter(c => !srs.has(c.id)).length, Math.max(0, settings.newPerDay - (newLog.date === today() ? newLog.n : 0)));
+  $('cDue').textContent = pool.filter(c => srs.has(c.id) && srs.get(c.id).due <= now).length;
+  $('cDone').textContent = done;
+}
+
+/* ---------- study ---------- */
+function stemOf(c){
+  const age = parseFloat(c.age), who = c.sex === 'F' ? (age < 18 ? 'girl' : 'woman') : c.sex === 'M' ? (age < 18 ? 'boy' : 'man') : 'patient';
+  const a = Number.isFinite(age) ? `${Math.round(age)}-year-old ${who}` : who[0].toUpperCase() + who.slice(1);
+  const site = [...c.bones, ...c.joints.map(j => j + ' joint')].join(', ');
+  const view = c.views.length ? c.views.join(' + ') + ' view' : '';
+  return [a, site, view].filter(Boolean).join(' · ');
+}
+function next(){
+  cur = queue.shift() || null; marks = []; phase = 'front'; verdictInfo = null; read = {}; dxPick = null;
+  $('back').hidden = true; $('describe').hidden = true;
+  const has = !!cur;
+  ['tools','front','keys','stem'].forEach(id => $(id).hidden = !has);
+  if(!has){
+    $('stage').innerHTML = `<div class="empty">${cases.length ? 'All done for now. Come back when cases are due, choose another set, or raise the new-cases-per-day limit under Progress.'
+      : 'No cases found. The images load from the <code>btxrd</code> folder of the site this page is hosted on; run <code>build_btxrd_site.py</code> in your repository and push it to GitHub.'}</div>`;
+    return;
+  }
+  $('stem').textContent = stemOf(cur);
+  $('stage').innerHTML = '<div class="fig" id="fig"><img id="film" alt="Radiograph for review"><svg id="ov" xmlns="http://www.w3.org/2000/svg"></svg></div>';
+  const img = $('film');
+  img.onload = () => { imgW = img.naturalWidth; imgH = img.naturalHeight; $('ov').setAttribute('viewBox', `0 0 ${imgW} ${imgH}`); zoom = 1; layout(); drawOverlay(); };
+  img.onerror = () => { $('stage').innerHTML = '<div class="empty">This image could not be loaded. Skip it with any grade.</div>'; };
+  img.src = cur.url; applyFilter();
+  const nx = queue[0]; if(nx) new Image().src = nx.url;
+  renderDescribe();
+}
+function renderDescribe(){
+  $('descRows').innerHTML = DESC.map(([k, label, opts]) => `<div class="row"><div class="k">${esc(label)}</div><div class="chips" data-k="${k}">${opts.map(o => `<button aria-pressed="false" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join('');
+  $('dxChips').innerHTML = DX_ORDER.map(k => `<button aria-pressed="false" data-dx="${k}">${esc(DX[k].name)}</button>`).join('');
+  $('aCheck').disabled = true;
+}
+$('descRows').addEventListener('click', e => {
+  const b = e.target.closest('button[data-o]'); if(!b || phase !== 'front') return;
+  const k = b.parentElement.dataset.k, o = b.dataset.o;
+  read[k] = read[k] === o ? undefined : o;
+  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === read[k]));
+});
+$('dxChips').addEventListener('click', e => {
+  const b = e.target.closest('button[data-dx]'); if(!b || phase !== 'front') return;
+  dxPick = dxPick === b.dataset.dx ? null : b.dataset.dx;
+  $('dxChips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.dx === dxPick));
+  $('aCheck').disabled = !dxPick;
+});
+$('aLesion').onclick = () => { if(phase !== 'front') return; $('describe').hidden = false; $('describe').scrollIntoView({behavior:'smooth', block:'start'}); };
+$('aNormal').onclick = () => answer(false);
+$('aCheck').onclick = () => answer(true);
+
+function layout(){
+  const fig = $('fig'), st = $('stage'); if(!fig || !imgW) return;
+  const fit = Math.min((st.clientWidth - 2) / imgW, (st.clientHeight - 2) / imgH);
+  fig.style.width = imgW * fit * zoom + 'px'; fig.style.height = imgH * fit * zoom + 'px';
+}
+const ro = new ResizeObserver(layout); ro.observe($('stage'));
+function applyFilter(){ const img = $('film'); if(img) img.style.filter = `brightness(${$('bri').value}%) contrast(${$('con').value}%)${inverted ? ' invert(1)' : ''}`; }
+function setZoom(z, cx, cy){
+  const st = $('stage'), old = zoom; zoom = Math.min(6, Math.max(1, z));
+  const ox = cx ?? st.clientWidth/2, oy = cy ?? st.clientHeight/2, fx = (st.scrollLeft + ox) / old, fy = (st.scrollTop + oy) / old;
+  layout(); st.scrollLeft = fx*zoom - ox; st.scrollTop = fy*zoom - oy;
+}
+function inLesion(x, y){
+  return cur.boxes.some(([bx,by,w,h]) => { const px = w*.15 + imgW*.015, py = h*.15 + imgH*.015; return x >= bx-px && x <= bx+w+px && y >= by-py && y <= by+h+py; });
+}
+function drawOverlay(){
+  const ov = $('ov'); if(!ov || !imgW) return;
+  const r = Math.max(imgW, imgH) * .018, sw = Math.max(imgW, imgH) * .004;
+  let s = '';
+  if(phase === 'back'){
+    for(const p of cur.polys) s += `<polygon points="${p.join(' ')}" fill="rgba(255,138,91,.16)" stroke="#ff8a5b" stroke-width="${sw}"/>`;
+    if(!cur.polys.length) for(const [x,y,w,h] of cur.boxes) s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#ff8a5b" stroke-width="${sw}" stroke-dasharray="${sw*3} ${sw*2}"/>`;
+  }
+  for(const [x,y] of marks){
+    const col = phase === 'back' ? (inLesion(x,y) ? '#3cc9a6' : '#ff6b6b') : '#5ec8ff';
+    s += `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw*1.4}"/><circle cx="${x}" cy="${y}" r="${sw*1.2}" fill="${col}"/>`;
+  }
+  ov.innerHTML = s;
+}
+let pd = null;
+$('stage').addEventListener('pointerdown', e => { if(!cur || !$('fig')) return; pd = {x:e.clientX, y:e.clientY, sl:$('stage').scrollLeft, st:$('stage').scrollTop, drag:false}; });
+$('stage').addEventListener('pointermove', e => {
+  if(!pd) return; const dx = e.clientX - pd.x, dy = e.clientY - pd.y;
+  if(Math.abs(dx) + Math.abs(dy) > 6) pd.drag = true;
+  if(pd.drag){ $('stage').scrollLeft = pd.sl - dx; $('stage').scrollTop = pd.st - dy; }
+});
+$('stage').addEventListener('pointerup', e => {
+  if(!pd) return; const drag = pd.drag; pd = null;
+  if(drag || phase !== 'front' || !cur || !$('fig')) return;
+  const b = $('fig').getBoundingClientRect();
+  if(e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return;
+  marks.push([(e.clientX - b.left) / b.width * imgW, (e.clientY - b.top) / b.height * imgH]); drawOverlay();
+});
+$('stage').addEventListener('pointercancel', () => { pd = null; });
+$('stage').addEventListener('wheel', e => { if(!e.ctrlKey || !cur) return; e.preventDefault(); const b = $('stage').getBoundingClientRect(); setZoom(zoom * (e.deltaY < 0 ? 1.15 : 1/1.15), e.clientX - b.left, e.clientY - b.top); }, {passive:false});
+
+function answer(saidLesion){
+  if(phase !== 'front' || !cur) return;
+  const t = cur, D = t.dx ? DX[t.dx] : null;
+  let head, cls, sug, dxOK = false, grpOK = false;
+  if(!t.tumour){
+    grpOK = dxOK = !saidLesion;
+    if(!saidLesion){ head = 'Correct: no lesion on this film'; cls = 'ok'; sug = 3; }
+    else { head = 'No lesion on this film'; cls = 'bad'; sug = 1; }
+  } else if(!saidLesion){ head = `Missed: ${D.name.toLowerCase()} present`; cls = 'bad'; sug = 1; }
+  else {
+    dxOK = dxPick === t.dx; grpOK = DX[dxPick].mal === t.mal;
+    const missedSpot = marks.length && t.boxes.length && !marks.some(([x,y]) => inLesion(x,y));
+    if(dxOK && !missedSpot){ head = `Correct: ${D.name}`; cls = 'ok'; sug = 3; }
+    else if(dxOK){ head = `Right diagnosis (${D.name}), but your mark missed the lesion`; cls = 'hd'; sug = 2; }
+    else if(grpOK){ head = `Close: right that it's ${t.mal ? 'malignant' : 'benign'}, wrong diagnosis`; cls = 'hd'; sug = 2; }
+    else { head = `Wrong call: this lesion is ${t.mal ? 'malignant' : 'benign'}`; cls = 'bad'; sug = 1; }
+  }
+  verdictInfo = {sug, dxOK, grpOK};
+  phase = 'back';
+  let body = '';
+  if(D){
+    body += `<p class="dxline">Pathology: <b>${esc(D.name)}</b> <span class="tag ${t.mal ? 'mal' : 'ben'}">${t.mal ? 'malignant' : 'benign'}</span>${saidLesion && dxPick && !dxOK ? ` · you said ${esc(DX[dxPick].name.toLowerCase())}` : ''}</p>`;
+    const rows = DESC.map(([k, label]) => {
+      const mine = read[k], want = (D.want[k] || []), classic = D.text[k] || (k === 'overall' ? (D.want.overall || []).join(' or ') : '');
+      if(!classic && !mine) return '';
+      const m = !mine ? '' : !want.length ? '' : want.includes(mine) ? '<span class="m ok">✓</span>' : '<span class="m bad">✗</span>';
+      return `<tr><td data-l="Feature">${esc(label)}</td><td data-l="Your read">${m}${mine ? esc(mine) : '<span class="mute">not called</span>'}</td><td data-l="Classic">${esc(classic || '—')}</td></tr>`;
+    }).join('');
+    if(saidLesion && rows) body += `<table class="stack"><thead><tr><th>Feature</th><th>Your read</th><th>Classic ${esc(D.name.toLowerCase())}</th></tr></thead><tbody>${rows}</tbody></table>`;
+    body += `<p class="small" style="margin:10px 0 0"><b>Typical age:</b> ${esc(D.age)} · <b>Sites:</b> ${esc(D.sites)}</p><p class="small" style="margin:4px 0 0">${esc(D.key)}${D.watch ? ' ' + esc(D.watch) : ''}</p>`;
+    body += `<p class="small mute" style="margin:8px 0 0">The coral outline is the annotated lesion. "Classic" is the textbook pattern, not a read of this film. ${esc(credit)}</p>`;
+  } else body += `<p class="small mute" style="margin:6px 0 0">${esc(credit)}</p>`;
+  $('verdict').innerHTML = `<div class="head ${cls}">${esc(head)}</div>${body}`;
+  const s = srs.get(t.id);
+  $('grades').innerHTML = ['Again','Hard','Good','Easy'].map((l,i) => `<button data-g="${i+1}" class="${sug === i+1 ? 'sug' : ''}">${l}<small>${fmtIvl(nextState(s, i+1))}</small></button>`).join('');
+  $('front').hidden = true; $('back').hidden = false; drawOverlay();
+  $('back').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+$('grades').addEventListener('click', e => { const b = e.target.closest('button[data-g]'); if(b) grade(+b.dataset.g); });
+async function grade(g){
+  if(phase !== 'back' || !cur) return;
+  const wasNew = !srs.has(cur.id);
+  const s = nextState(srs.get(cur.id), g); s.id = cur.id; s.seen++;
+  if(verdictInfo.dxOK) s.dxOK++; if(verdictInfo.grpOK) s.grpOK++;
+  srs.set(cur.id, s); await put('srs', s);
+  if(wasNew){ if(newLog.date !== today()) newLog = {date:today(), n:0}; newLog.n++; await put('meta', newLog, 'newLog'); }
+  if(g === 1) queue.splice(Math.min(queue.length, 4), 0, cur);
+  done++; updateCounts(); next(); window.scrollTo({top:0, behavior:'smooth'});
+}
+document.addEventListener('keydown', e => {
+  if(!$('v-study').classList.contains('on') || !cur || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if(phase === 'front'){
+    if(k === 'n') answer(false);
+    else if(k === 'l') $('aLesion').click();
+    else if(k === 'enter' && dxPick){ e.preventDefault(); answer(true); }
+  } else if('1234'.includes(k) && k) grade(+k);
+  if(k === '+' || k === '=') setZoom(zoom * 1.3); if(k === '-') setZoom(zoom / 1.3);
+});
+$('zIn').onclick = () => setZoom(zoom * 1.3); $('zOut').onclick = () => setZoom(zoom / 1.3); $('zFit').onclick = () => setZoom(1);
+$('bri').oninput = applyFilter; $('con').oninput = applyFilter;
+$('inv').onclick = () => { inverted = !inverted; applyFilter(); };
+$('clrMark').onclick = () => { if(phase === 'front'){ marks = []; drawOverlay(); } };
+$('deckSel').onchange = () => { try{ localStorage.setItem('blw-deck', $('deckSel').value); }catch(e){} buildQueue(); };
+
+/* ---------- progress ---------- */
+function meter(n, d){ if(!d) return '<span class="mute small">not started</span>'; const p = Math.round(n / d * 100); return `<div class="bar" style="gap:8px;flex-wrap:nowrap"><div class="meter"><i style="width:${p}%"></i></div><span class="small">${p}%</span></div>`; }
+function renderStats(){
+  const groups = [...DX_ORDER.map(k => [DX[k].name, c => c.dx === k]), ['Normal films', c => !c.tumour]];
+  $('statBody').innerHTML = groups.map(([name, f]) => {
+    const pool = cases.filter(f); if(!pool.length) return '';
+    const st = pool.map(c => srs.get(c.id)).filter(Boolean), seen = st.reduce((a,s) => a + s.seen, 0);
+    return `<tr><td data-l="Diagnosis">${esc(name)}</td><td class="n" data-l="Cases">${pool.length}</td><td class="n" data-l="Seen">${seen}</td><td data-l="Diagnosis">${meter(st.reduce((a,s) => a + s.dxOK, 0), seen)}</td><td data-l="Benign/malig.">${meter(st.reduce((a,s) => a + s.grpOK, 0), seen)}</td></tr>`;
+  }).join('') || '<tr><td colspan="5" class="mute">No cases loaded yet.</td></tr>';
+}
+$('newPerDay').onchange = async () => { settings.newPerDay = Math.max(0, Math.min(500, +$('newPerDay').value || 0)); await put('meta', settings, 'settings'); };
+$('copyProg').onclick = async () => {
+  const text = JSON.stringify({app:'bone-lesion-workup', v:1, srs:[...srs.values()]}); $('progText').value = text;
+  try{ await navigator.clipboard.writeText(text); $('progLog').textContent = `Copied progress for ${srs.size} cases.`; }
+  catch(e){ $('progLog').textContent = 'Copying was blocked; select the text above and copy it yourself.'; $('progText').select(); }
+};
+$('restoreProg').onclick = async () => {
+  try{
+    const d = JSON.parse($('progText').value); if(d.app !== 'bone-lesion-workup' || !Array.isArray(d.srs)) throw 0;
+    const v = d.srs.filter(s => s && typeof s.id === 'string' && typeof s.due === 'number');
+    await putMany('srs', v.map(s => [s])); v.forEach(s => srs.set(s.id, s));
+    $('progLog').textContent = `Restored progress for ${v.length} cases.`; renderStats();
+  }catch(e){ $('progLog').textContent = 'That text is not a backup from this app.'; }
+};
+
+/* ---------- reference ---------- */
+function renderRef(){
+  $('refCards').innerHTML = DX_ORDER.map(k => { const D = DX[k];
+    const items = [['Typical age', D.age], ['Sites', D.sites], ['Location', D.text.loc], ['Position', D.text.pos], ['Margins', D.text.margin], ['Matrix', D.text.matrix], ['Periosteal', D.text.perio]].filter(x => x[1]);
+    return `<div class="card"><h3 style="margin:0 0 4px">${esc(D.name)} <span class="tag ${D.mal ? 'mal' : 'ben'}">${D.mal ? 'malignant' : 'benign'}</span></h3>
+      <dl>${items.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="small" style="margin:10px 0 0">${esc(D.key)}${D.watch ? ' ' + esc(D.watch) : ''}</p></div>`; }).join('');
+}
+
+/* ---------- routing ---------- */
+function route(){
+  let v = location.hash.slice(1); if(!['study','progress','reference'].includes(v)) v = 'study';
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  document.querySelectorAll('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if(v === 'study'){ done = 0; buildQueue(); }
+  if(v === 'progress') renderStats();
+}
+addEventListener('hashchange', route);
+load();
+}
+</script>
+</body>
+</html>
