@@ -39,6 +39,18 @@ class Source:
         if zipfile.is_zipfile(path):
             self.zip = zipfile.ZipFile(path)
             self.names = [n for n in self.zip.namelist() if not n.endswith("/") and "__MACOSX" not in n]
+            inner = [n for n in self.names if n.lower().endswith(".zip")]
+            has_data = any(os.path.basename(n).lower() in ("dataset.csv", "dataset.xlsx") for n in self.names)
+            if inner and not has_data:  # Figshare's "Download all" wraps the dataset zip in another zip
+                import tempfile
+                big = max(inner, key=lambda n: self.zip.getinfo(n).file_size)
+                print(f"Opening {big} inside the download...")
+                tmp = tempfile.NamedTemporaryFile(suffix=".zip", delete=False)
+                with self.zip.open(big) as f:
+                    shutil.copyfileobj(f, tmp)
+                tmp.close()
+                self.zip = zipfile.ZipFile(tmp.name)
+                self.names = [n for n in self.zip.namelist() if not n.endswith("/") and "__MACOSX" not in n]
         elif os.path.isdir(path):
             self.zip, self.root = None, path
             self.names = [os.path.relpath(os.path.join(d, f), path).replace(os.sep, "/") for d, _, fs in os.walk(path) for f in fs]
