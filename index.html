@@ -83,6 +83,34 @@ td .m{font-weight:700;margin-right:4px}
 textarea{width:100%;min-height:90px;background:#212629;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
 code{background:#23282b;padding:1px 6px;border-radius:6px;font-size:14px}
 .keys{margin-top:10px}
+.lhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lhead .what{font-size:14px;color:var(--mute)}
+.lprog{height:6px;background:#23282b;border-radius:99px;overflow:hidden;margin-top:10px}
+.lprog i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.lpanel{margin-top:14px}
+.exdx{font-size:26px;font-weight:700;line-height:1.15;margin:0}
+.facts{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;margin:12px 0 0}
+.facts dt{color:var(--mute);font-size:14px;padding-top:1px}.facts dd{margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:12px}
+.opts button{min-height:54px;font-size:16px;text-align:left;padding:10px 14px}
+.opts button[aria-pressed=true]{background:var(--acc);color:#1a0d06;border-color:var(--acc)}
+.opts button.right{background:#173a30;border-color:var(--ok);color:#c9f5e8}
+.opts button.wrong{background:#3a1f1f;border-color:var(--bad);color:#ffd0d0}
+.navrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.navrow button{flex:1 1 160px;min-height:52px;font-size:17px}
+.cmp{overflow-x:auto}.cmp table{min-width:560px}
+.cmp th{color:var(--ink);font-weight:600;font-size:14px}
+.cmp td:first-child{color:var(--mute);font-size:14px;width:8em}
+.score{font-size:52px;font-weight:700;line-height:1;margin:6px 0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
+.thumbs button{padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;text-align:left;font-weight:500}
+.thumbs img{width:100%;height:120px;object-fit:cover;background:#000;display:block}
+.thumbs span{padding:6px 8px;font-size:13px;line-height:1.3}
+.setrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+.setrow label{display:flex;align-items:center;gap:8px;font-size:15px}
+.setrow input{width:84px}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.facts dt{margin-top:6px}.score{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.lprog i{transition:none}}
 @media(max-width:600px){h2{font-size:26px}.counts{margin-left:0;width:100%}.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{display:none}.stage{height:54vh}
   .row{grid-template-columns:minmax(0,1fr)}.row .k{padding-top:0}.ref dl{grid-template-columns:minmax(0,1fr)}.ref dt{margin-top:6px}
   .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}}
@@ -92,12 +120,23 @@ code{background:#23282b;padding:1px 6px;border-radius:6px;font-size:14px}
 <header>
   <h1>Bone Lesion <span>Work-up</span></h1>
   <nav>
-    <a href="#study" data-v="study">Study</a>
+    <a href="#lesson" data-v="lesson">Today's lesson</a>
+    <a href="#study" data-v="study">Practice</a>
     <a href="#progress" data-v="progress">Progress</a>
     <a href="#reference" data-v="reference">Classic features</a>
   </nav>
 </header>
 <main>
+<section class="view" id="v-lesson">
+  <div class="lhead"><h2 id="lTitle" style="margin:0">Today's lesson</h2><span class="what" id="lWhat"></span></div>
+  <div class="lprog" id="lProg"><i></i></div>
+  <div class="stage" id="lstage" hidden></div>
+  <div class="tools" id="ltools" hidden>
+    <button id="lzOut" aria-label="Zoom out">−</button><button id="lzIn" aria-label="Zoom in">+</button><button id="lzFit">Fit</button>
+    <button id="lOutline" aria-pressed="true">Hide outline</button>
+  </div>
+  <div class="lpanel" id="lpanel"></div>
+</section>
 <section class="view" id="v-study">
   <div class="bar">
     <select id="deckSel" aria-label="Which cases"></select>
@@ -136,9 +175,13 @@ code{background:#23282b;padding:1px 6px;border-radius:6px;font-size:14px}
   <div class="card">
     <table class="stack"><thead><tr><th>True diagnosis</th><th class="n">Cases</th><th class="n">Seen</th><th>Diagnosis right</th><th>Benign vs malignant right</th></tr></thead><tbody id="statBody"></tbody></table>
   </div>
+  <div class="card">
+    <h3 style="margin-top:0">Lessons completed</h3>
+    <table class="stack"><thead><tr><th>Date</th><th>Topic</th><th class="n">Score</th></tr></thead><tbody id="histBody"></tbody></table>
+  </div>
   <div class="grid2">
     <div class="card">
-      <h3 style="margin-top:0">Settings</h3>
+      <h3 style="margin-top:0">Practice settings</h3>
       <label class="bar">New cases per day <input type="number" id="newPerDay" min="0" max="500" style="width:100px"></label>
       <p class="small mute">Cases you've already seen come back on their review date and are never capped.</p>
     </div>
@@ -248,6 +291,8 @@ async function load(){
   settings = Object.assign(settings, await get('meta','settings') || {});
   newLog = await get('meta','newLog') || newLog;
   $('newPerDay').value = settings.newPerDay;
+  lessonCfg = Object.assign(lessonCfg, await get('meta','lessonCfg') || {});
+  seen = await get('meta','seen') || {}; hist = await get('meta','history') || []; L = await get('meta','lesson') || null;
   try{
     const r = await fetch('btxrd/deck.json', {cache:'no-cache'});
     if(r.ok){
@@ -507,13 +552,241 @@ function renderRef(){
       <dl>${items.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="small" style="margin:10px 0 0">${esc(D.key)}${D.watch ? ' ' + esc(D.watch) : ''}</p></div>`; }).join('');
 }
 
+/* ---------- daily lessons ---------- */
+const UNITS = [
+  {id:'exostoses', title:'Lesions growing off the bone', mode:'dx', dx:['osteochondroma','multiple osteochondromas','synovial osteochondroma'],
+    blurb:'Surface and joint lesions. The key question is whether the lesion grows out of the bone with its cortex and marrow continuous, whether there are many, or whether it sits inside the joint.'},
+  {id:'lucent', title:'Well-defined lucent lesions', mode:'dx', dx:['simple bone cyst','giant cell tumor','osteofibroma'],
+    blurb:'Lytic lesions with a narrow zone of transition. Age, whether the growth plates have closed, and where the lesion sits in the bone separate them.'},
+  {id:'aggressive', title:'Aggressive or not?', mode:'dx', dx:['osteosarcoma','other mt','other bt'],
+    blurb:'Margins, matrix and periosteal reaction decide whether a lesion looks aggressive. Osteosarcoma makes bone; the other malignant tumours in this set do not have a single pattern.'},
+  {id:'bm', title:'Benign or malignant?', mode:'bm', dx:DX_ORDER,
+    blurb:'Every tumour type mixed together. Call each one benign or malignant from its pattern: zone of transition, cortical breach, periosteal reaction, soft-tissue mass, and the patient\'s age.'},
+  {id:'spot', title:'Lesion or normal?', mode:'spot', dx:DX_ORDER,
+    blurb:'Half of these films are normal. Learn the normal metaphysis, physis and cortex well enough that a subtle lesion stands out, then find it.'},
+];
+const unitById = id => UNITS.find(u => u.id === id) || UNITS[0];
+let lessonCfg = {examples:12, questions:10}, L = null, seen = {}, hist = [];
+const answerOf = (c, u) => u.mode === 'dx' ? c.dx : u.mode === 'bm' ? (c.mal ? 'Malignant' : 'Benign') : (c.tumour ? 'Lesion' : 'No lesion');
+const optionsOf = u => u.mode === 'dx' ? u.dx.map(d => [d, DX[d].name]) : u.mode === 'bm' ? [['Benign','Benign'],['Malignant','Malignant']] : [['Lesion','Lesion present'],['No lesion','No lesion']];
+const labelOf = (u, a) => (optionsOf(u).find(o => o[0] === a) || [a, a])[1];
+const caseById = id => cases.find(c => c.id === id);
+function groupsFor(u){
+  if(u.mode === 'dx') return u.dx.map(d => cases.filter(c => c.dx === d));
+  if(u.mode === 'bm') return [cases.filter(c => c.tumour && !c.mal), cases.filter(c => c.tumour && c.mal)];
+  return [cases.filter(c => c.tumour), cases.filter(c => !c.tumour)];
+}
+function pickBalanced(groups, n, avoid){
+  const g = groups.map(list => list.filter(c => !avoid.has(c.id)).map(c => [seen[c.id] || 0, Math.random(), c]).sort((a,b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]));
+  const out = []; let k = 0;
+  while(out.length < n && g.some(x => x.length)){ const list = g[k++ % g.length]; if(list.length) out.push(list.shift()); }
+  return shuffle(out);
+}
+async function newLesson(){
+  const last = hist.length ? hist[hist.length - 1].unit : null;
+  const u = last ? UNITS[(UNITS.findIndex(x => x.id === last) + 1) % UNITS.length] : UNITS[0];
+  const groups = groupsFor(u), used = new Set();
+  const ex = pickBalanced(groups, lessonCfg.examples, used); ex.forEach(c => used.add(c.id));
+  const qz = pickBalanced(groups, lessonCfg.questions, used);
+  const now = Date.now(); [...ex, ...qz].forEach(c => seen[c.id] = now);
+  await put('meta', seen, 'seen');
+  L = {date:today(), unit:u.id, ex:ex.map(c => c.id), qz:qz.map(c => c.id), screen:'intro', i:0, answers:[], done:false, recorded:false};
+  await saveL();
+}
+const saveL = () => put('meta', L, 'lesson');
+
+/* a small film viewer for the lesson (zoom, pan, tap to mark, outline) */
+class Viewer{
+  constructor(stage){
+    this.st = stage; this.zoom = 1; this.w = 0; this.h = 0; this.marks = []; this.markable = false; this.c = null; this.showOutline = false; this.reveal = false;
+    stage.innerHTML = '<div class="fig"><img alt="Radiograph"><svg xmlns="http://www.w3.org/2000/svg"></svg></div>';
+    this.fig = stage.firstChild; this.img = this.fig.querySelector('img'); this.svg = this.fig.querySelector('svg');
+    this.img.onload = () => { this.w = this.img.naturalWidth; this.h = this.img.naturalHeight; this.svg.setAttribute('viewBox', `0 0 ${this.w} ${this.h}`); this.zoom = 1; this.layout(); this.draw(); };
+    this.vro = new ResizeObserver(() => this.layout()); this.vro.observe(stage);
+    let pd = null;
+    stage.addEventListener('pointerdown', e => { pd = {x:e.clientX, y:e.clientY, sl:stage.scrollLeft, st:stage.scrollTop, drag:false}; });
+    stage.addEventListener('pointermove', e => { if(!pd) return; const dx = e.clientX - pd.x, dy = e.clientY - pd.y; if(Math.abs(dx) + Math.abs(dy) > 6) pd.drag = true; if(pd.drag){ stage.scrollLeft = pd.sl - dx; stage.scrollTop = pd.st - dy; } });
+    stage.addEventListener('pointerup', e => {
+      if(!pd) return; const drag = pd.drag; pd = null; if(drag || !this.markable || !this.w) return;
+      const b = this.fig.getBoundingClientRect(); if(e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return;
+      this.marks.push([(e.clientX - b.left) / b.width * this.w, (e.clientY - b.top) / b.height * this.h]); this.draw(); this.onMark && this.onMark();
+    });
+    stage.addEventListener('pointercancel', () => { pd = null; });
+    stage.addEventListener('wheel', e => { if(!e.ctrlKey) return; e.preventDefault(); this.setZoom(this.zoom * (e.deltaY < 0 ? 1.15 : 1/1.15)); }, {passive:false});
+  }
+  show(c, marks){ this.c = c; this.marks = marks ? marks.map(m => m.slice()) : []; if(this.img.getAttribute('src') !== c.url){ this.w = 0; this.img.src = c.url; } else { this.layout(); this.draw(); } }
+  layout(){ if(!this.w) return; const fit = Math.min((this.st.clientWidth - 2) / this.w, (this.st.clientHeight - 2) / this.h); this.fig.style.width = this.w * fit * this.zoom + 'px'; this.fig.style.height = this.h * fit * this.zoom + 'px'; }
+  setZoom(z){ const st = this.st, old = this.zoom, ox = st.clientWidth/2, oy = st.clientHeight/2, fx = (st.scrollLeft + ox) / old, fy = (st.scrollTop + oy) / old; this.zoom = Math.min(6, Math.max(1, z)); this.layout(); st.scrollLeft = fx*this.zoom - ox; st.scrollTop = fy*this.zoom - oy; }
+  hit(x, y){ const W = this.w, H = this.h; return (this.c?.boxes || []).some(([bx,by,w,h]) => { const px = w*.15 + W*.015, py = h*.15 + H*.015; return x >= bx-px && x <= bx+w+px && y >= by-py && y <= by+h+py; }); }
+  draw(){
+    if(!this.w || !this.c) return; const c = this.c, r = Math.max(this.w, this.h) * .018, sw = Math.max(this.w, this.h) * .004; let s = '';
+    if(this.showOutline){
+      for(const p of c.polys) s += `<polygon points="${p.join(' ')}" fill="rgba(255,138,91,.16)" stroke="#ff8a5b" stroke-width="${sw}"/>`;
+      if(!c.polys.length) for(const [x,y,w,h] of c.boxes) s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#ff8a5b" stroke-width="${sw}" stroke-dasharray="${sw*3} ${sw*2}"/>`;
+    }
+    for(const [x,y] of this.marks){ const col = this.reveal ? (this.hit(x,y) ? '#3cc9a6' : '#ff6b6b') : '#5ec8ff';
+      s += `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw*1.4}"/><circle cx="${x}" cy="${y}" r="${sw*1.2}" fill="${col}"/>`; }
+    this.svg.innerHTML = s;
+  }
+}
+let LV = null, lPick = null, outlineOn = true;
+function caseFacts(c){
+  const D = c.dx ? DX[c.dx] : null, rows = [['Patient', stemOf(c)]];
+  if(D){
+    rows.push(['Where', (c.bones.concat(c.joints.map(j => j + ' joint')).join(', ') || 'see film') + '; outlined in coral']);
+    if(D.text.loc) rows.push(['Location', D.text.loc]); if(D.text.margin) rows.push(['Margins', D.text.margin]);
+    if(D.text.matrix) rows.push(['Matrix', D.text.matrix]); if(D.text.perio) rows.push(['Periosteal', D.text.perio]);
+    rows.push(['Look for', D.key]);
+  } else rows.push(['Film', 'Normal: no lesion. Trace the cortex all the way round and compare the medullary pattern from end to end.']);
+  return `<dl class="facts">${rows.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
+}
+function dxHeading(c){
+  if(!c.dx) return '<p class="exdx">Normal film</p>';
+  const D = DX[c.dx]; return `<p class="exdx">${esc(D.name)} <span class="tag ${c.mal ? 'mal' : 'ben'}">${c.mal ? 'malignant' : 'benign'}</span></p>`;
+}
+function setProgress(frac, what){ $('lProg').firstElementChild.style.width = Math.round(frac * 100) + '%'; $('lWhat').textContent = what || ''; }
+function showFilm(c, {outline, markable, marks, reveal}){
+  $('lstage').hidden = false; $('ltools').hidden = false;
+  if(!LV) LV = new Viewer($('lstage'));
+  LV.markable = !!markable; LV.reveal = !!reveal; LV.showOutline = outline && outlineOn;
+  $('lOutline').hidden = !outline; $('lOutline').textContent = outlineOn ? 'Hide outline' : 'Show outline';
+  LV.show(c, marks); LV.onMark = null;
+  const nx = c.url; void nx;
+}
+function hideFilm(){ $('lstage').hidden = true; $('ltools').hidden = true; }
+$('lzIn').onclick = () => LV && LV.setZoom(LV.zoom * 1.3); $('lzOut').onclick = () => LV && LV.setZoom(LV.zoom / 1.3); $('lzFit').onclick = () => LV && LV.setZoom(1);
+$('lOutline').onclick = () => { outlineOn = !outlineOn; if(LV){ LV.showOutline = outlineOn; LV.draw(); } $('lOutline').textContent = outlineOn ? 'Hide outline' : 'Show outline'; };
+
+async function renderLesson(){
+  const P = $('lpanel');
+  if(!cases.length){ hideFilm(); $('lTitle').textContent = "Today's lesson"; setProgress(0); P.innerHTML = '<div class="card"><p class="mute" style="margin:0">No cases found. The images load from the <code>btxrd</code> folder of the site this page is hosted on.</p></div>'; return; }
+  if(!L || (L.done && L.date !== today())) await newLesson();
+  const u = unitById(L.unit), nE = L.ex.length, nQ = L.qz.length, total = 1 + nE + 1 + nQ;
+  $('lTitle').textContent = u.title;
+  const pre = new Image(); // warm the next image
+  if(L.screen === 'intro'){
+    hideFilm(); setProgress(0, `${nE} examples, then ${nQ} questions`);
+    let cmp = '';
+    if(u.mode === 'dx'){
+      const feats = [['Typical age', d => DX[d].age], ['Sites', d => DX[d].sites], ['Location', d => DX[d].text.loc], ['Margins', d => DX[d].text.margin], ['Matrix', d => DX[d].text.matrix], ['Periosteal', d => DX[d].text.perio], ['Key sign', d => DX[d].key]];
+      cmp = `<div class="cmp"><table><thead><tr><th></th>${u.dx.map(d => `<th>${esc(DX[d].name)}</th>`).join('')}</tr></thead><tbody>${feats.map(([f, g]) => `<tr><td>${esc(f)}</td>${u.dx.map(d => `<td>${esc(g(d) || '—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    } else if(u.mode === 'bm'){
+      cmp = `<div class="cmp"><table><thead><tr><th></th><th>Favours benign</th><th>Favours malignant</th></tr></thead><tbody>
+        <tr><td>Margin</td><td>Sclerotic or well-defined; narrow zone of transition</td><td>Moth-eaten or permeative; wide zone of transition</td></tr>
+        <tr><td>Cortex</td><td>Intact, may be thinned or expanded</td><td>Destroyed, with a soft-tissue mass</td></tr>
+        <tr><td>Periosteal</td><td>None or solid</td><td>Interrupted: lamellated, sunburst, Codman triangle</td></tr>
+        <tr><td>Growth</td><td>Slow</td><td>Fast</td></tr></tbody></table></div>`;
+    } else cmp = '<ul><li>Follow the cortex all the way round each bone; a gap, bulge or extra outline is the commonest clue.</li><li>Compare the medullary pattern along the bone; a lucent or dense area that breaks it is suspicious.</li><li>Check the edges of the film and around the joints, where lesions hide.</li></ul>';
+    P.innerHTML = `<div class="card"><p style="margin-top:0">${esc(u.blurb)}</p>${cmp}
+      <p class="small mute">Summaries written for this app; check them against your own references.</p>
+      <div class="navrow"><button class="pri" id="lGo">Start: ${nE} worked examples</button></div></div>
+      <div class="card"><h3 style="margin-top:0">Lesson size</h3><p class="small mute" style="margin:0">Changes apply from the next lesson.</p>
+      <div class="setrow"><label>Examples <input type="number" id="cfgEx" min="5" max="20" value="${lessonCfg.examples}"></label><label>Questions <input type="number" id="cfgQ" min="5" max="30" value="${lessonCfg.questions}"></label></div></div>`;
+    $('lGo').onclick = async () => { L.screen = 'ex'; L.i = 0; await saveL(); renderLesson(); };
+    $('cfgEx').onchange = $('cfgQ').onchange = async () => {
+      lessonCfg.examples = Math.max(5, Math.min(20, +$('cfgEx').value || 12)); lessonCfg.questions = Math.max(5, Math.min(30, +$('cfgQ').value || 10));
+      await put('meta', lessonCfg, 'lessonCfg');
+    };
+    return;
+  }
+  if(L.screen === 'ex'){
+    const c = caseById(L.ex[L.i]); if(!c){ L.i++; if(L.i >= nE){ L.screen = 'ready'; } await saveL(); return renderLesson(); }
+    setProgress((1 + L.i) / total, `Example ${L.i + 1} of ${nE}`);
+    showFilm(c, {outline:true});
+    const nx = caseById(L.ex[L.i + 1]) || caseById(L.qz[0]); if(nx) pre.src = nx.url;
+    P.innerHTML = `<div class="step">${dxHeading(c)}${caseFacts(c)}
+      <div class="navrow"><button id="lBack" ${L.i === 0 ? 'disabled' : ''}>Back</button><button class="pri" id="lNext">${L.i + 1 < nE ? 'Next example' : 'Finish examples'}</button></div></div>`;
+    $('lBack').onclick = async () => { L.i--; await saveL(); renderLesson(); };
+    $('lNext').onclick = async () => { if(L.i + 1 < nE) L.i++; else { L.screen = 'ready'; L.i = 0; } await saveL(); renderLesson(); window.scrollTo({top:0, behavior:'smooth'}); };
+    return;
+  }
+  if(L.screen === 'ready'){
+    hideFilm(); setProgress((1 + nE) / total, 'Your turn');
+    P.innerHTML = `<div class="card"><h3 style="margin-top:0">Your turn: ${nQ} new films</h3>
+      <p>Same kinds of lesion, films you haven't seen. For each one, tap where you think the lesion is, then choose ${u.mode === 'dx' ? 'the diagnosis' : u.mode === 'bm' ? 'benign or malignant' : 'whether there is a lesion'}. You'll see the answer straight away.</p>
+      <div class="navrow"><button id="lRe">Review the examples</button><button class="pri" id="lQ">Start the questions</button></div></div>`;
+    $('lRe').onclick = async () => { L.screen = 'ex'; L.i = 0; await saveL(); renderLesson(); };
+    $('lQ').onclick = async () => { L.screen = 'q'; L.i = 0; await saveL(); renderLesson(); };
+    return;
+  }
+  if(L.screen === 'q'){
+    const c = caseById(L.qz[L.i]); if(!c){ L.answers[L.i] = {skip:true}; L.i++; if(L.i >= nQ) L.screen = 'summary'; await saveL(); return renderLesson(); }
+    const a = L.answers[L.i], truth = answerOf(c, u);
+    setProgress((2 + nE + L.i + (a ? 1 : 0)) / total, `Question ${L.i + 1} of ${nQ}`);
+    showFilm(c, {outline:!!a, markable:!a, marks:a ? a.marks : [], reveal:!!a});
+    const nx = caseById(L.qz[L.i + 1]); if(nx) pre.src = nx.url;
+    lPick = a ? a.pick : null;
+    const opts = optionsOf(u).map(([v, label]) => {
+      const cls = a ? (v === truth ? 'right' : v === a.pick ? 'wrong' : '') : '';
+      return `<button data-v="${esc(v)}" aria-pressed="${!a && v === lPick}" class="${cls}" ${a ? 'disabled' : ''}>${esc(label)}</button>`; }).join('');
+    let fb = '';
+    if(a){
+      const where = c.tumour && a.marks.length ? (a.hit ? ' Your mark was on the lesion.' : ' Your mark missed the lesion; it is outlined in coral.') : '';
+      const tagD = c.dx ? ` <span class="tag ${c.mal ? 'mal' : 'ben'}">${u.mode === 'dx' ? '' : esc(DX[c.dx].name) + ' · '}${c.mal ? 'malignant' : 'benign'}</span>` : '';
+      fb = `<div class="verdict" style="margin-top:14px"><div class="head ${a.correct ? 'ok' : 'bad'}">${a.correct ? 'Correct' : 'Not this time'}: ${esc(labelOf(u, truth))}${tagD}</div>
+        ${caseFacts(c)}<p class="small mute" style="margin:8px 0 0">${esc(where.trim())}</p></div>`;
+    }
+    P.innerHTML = `<div class="step"><p class="stem" style="margin:0">${esc(stemOf(c))}</p>
+      ${a ? '' : '<p class="small mute" style="margin:6px 0 0">Tap the film where you think the lesion is (optional), then choose.</p>'}
+      <div class="opts" role="group" aria-label="Your answer">${opts}</div>${fb}
+      <div class="navrow">${a ? `<button class="pri" id="lNext">${L.i + 1 < nQ ? 'Next question' : 'See your results'}</button>` : '<button class="pri" id="lSubmit" disabled>Check</button>'}</div></div>`;
+    if(!a){
+      P.querySelectorAll('.opts button').forEach(b => b.onclick = () => { lPick = b.dataset.v; P.querySelectorAll('.opts button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === lPick)); $('lSubmit').disabled = false; });
+      $('lSubmit').onclick = async () => {
+        if(!lPick) return;
+        const marks = LV.marks.map(m => m.slice()), hit = marks.some(([x,y]) => LV.hit(x,y));
+        L.answers[L.i] = {pick:lPick, correct:lPick === truth, marks, hit}; await saveL(); renderLesson();
+      };
+    } else $('lNext').onclick = async () => { if(L.i + 1 < nQ) L.i++; else L.screen = 'summary'; await saveL(); renderLesson(); window.scrollTo({top:0, behavior:'smooth'}); };
+    return;
+  }
+  if(L.screen === 'summary' || L.screen === 'review'){
+    const ans = L.qz.map((id, i) => ({c:caseById(id), a:L.answers[i], i})).filter(x => x.c && x.a && !x.a.skip);
+    const right = ans.filter(x => x.a.correct).length, misses = ans.filter(x => !x.a.correct);
+    if(!L.recorded){ L.recorded = true; L.done = true; hist.push({date:L.date, unit:u.id, title:u.title, score:right, total:ans.length}); await put('meta', hist, 'history'); await saveL(); }
+    if(L.screen === 'review'){
+      const x = misses[L.i]; if(!x){ L.screen = 'summary'; await saveL(); return renderLesson(); }
+      setProgress(1, `Missed ${L.i + 1} of ${misses.length}`);
+      showFilm(x.c, {outline:true, marks:x.a.marks, reveal:true});
+      P.innerHTML = `<div class="step">${dxHeading(x.c)}<p class="small" style="margin:6px 0 0">You said <b>${esc(labelOf(u, x.a.pick))}</b>.</p>${caseFacts(x.c)}
+        <div class="navrow"><button id="lBack">${L.i ? 'Previous' : 'Back to results'}</button><button class="pri" id="lNext">${L.i + 1 < misses.length ? 'Next miss' : 'Back to results'}</button></div></div>`;
+      $('lBack').onclick = async () => { if(L.i) L.i--; else L.screen = 'summary'; await saveL(); renderLesson(); };
+      $('lNext').onclick = async () => { if(L.i + 1 < misses.length) L.i++; else L.screen = 'summary'; await saveL(); renderLesson(); };
+      return;
+    }
+    hideFilm(); setProgress(1, 'Lesson complete');
+    const by = {}; for(const x of ans){ const t = labelOf(u, answerOf(x.c, u)); by[t] = by[t] || [0,0]; by[t][1]++; if(x.a.correct) by[t][0]++; }
+    const nextU = UNITS[(UNITS.findIndex(x => x.id === u.id) + 1) % UNITS.length];
+    const isToday = L.date === today();
+    P.innerHTML = `<div class="card"><div class="score">${right}/${ans.length}</div><p class="mute" style="margin:0">${right === ans.length ? 'Every one right.' : right >= ans.length * .7 ? 'Solid. Go through the misses below.' : 'Worth reviewing the misses and the comparison table again.'}</p>
+      <table class="stack"><thead><tr><th>Answer</th><th class="n">Right</th></tr></thead><tbody>${Object.entries(by).map(([k,[r,t]]) => `<tr><td data-l="Answer">${esc(k)}</td><td class="n" data-l="Right">${r} of ${t}</td></tr>`).join('')}</tbody></table>
+      ${misses.length ? `<h3>Your misses</h3><div class="thumbs">${misses.map((x,k) => `<button data-k="${k}"><img src="${esc(x.c.url)}" alt=""><span>${esc(labelOf(u, answerOf(x.c, u)))}<br><span class="mute" style="padding:0">you said ${esc(labelOf(u, x.a.pick))}</span></span></button>`).join('')}</div>` : ''}
+      <div class="navrow">${misses.length ? '<button id="lRev">Review misses</button>' : ''}<button id="lAgain">Look at the examples again</button><button class="pri" id="lExtra">Start an extra lesson</button></div>
+      <p class="small mute" style="margin:12px 0 0">${isToday ? `That's today's lesson. Tomorrow: <b>${esc(nextU.title)}</b>, with new films.` : ''}</p></div>`;
+    P.querySelectorAll('.thumbs button').forEach(b => b.onclick = async () => { L.screen = 'review'; L.i = +b.dataset.k; await saveL(); renderLesson(); });
+    if($('lRev')) $('lRev').onclick = async () => { L.screen = 'review'; L.i = 0; await saveL(); renderLesson(); };
+    $('lAgain').onclick = async () => { L.screen = 'ex'; L.i = 0; await saveL(); renderLesson(); };
+    $('lExtra').onclick = async () => { await newLesson(); renderLesson(); window.scrollTo({top:0, behavior:'smooth'}); };
+  }
+}
+document.addEventListener('keydown', e => {
+  if(!$('v-lesson').classList.contains('on') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key;
+  if(k === 'ArrowRight' || k === 'Enter'){ const b = $('lSubmit') && !$('lSubmit').disabled ? $('lSubmit') : $('lNext') || $('lGo') || $('lQ'); if(b){ e.preventDefault(); b.click(); } }
+  else if(k === 'ArrowLeft' && $('lBack') && !$('lBack').disabled) $('lBack').click();
+  else if(/^[1-9]$/.test(k)){ const b = $('lpanel').querySelectorAll('.opts button:not([disabled])')[+k - 1]; if(b) b.click(); }
+  else if(k === '+' || k === '=') LV && LV.setZoom(LV.zoom * 1.3); else if(k === '-') LV && LV.setZoom(LV.zoom / 1.3);
+});
+
 /* ---------- routing ---------- */
 function route(){
-  let v = location.hash.slice(1); if(!['study','progress','reference'].includes(v)) v = 'study';
+  let v = location.hash.slice(1); if(!['lesson','study','progress','reference'].includes(v)) v = 'lesson';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   if(v === 'study'){ done = 0; buildQueue(); }
-  if(v === 'progress') renderStats();
+  if(v === 'lesson') renderLesson();
+  if(v === 'progress'){ renderStats();
+    $('histBody').innerHTML = hist.slice().reverse().map(h => `<tr><td data-l="Date">${esc(h.date)}</td><td data-l="Topic">${esc(h.title)}</td><td class="n" data-l="Score">${h.score}/${h.total}</td></tr>`).join('') || '<tr><td colspan="3" class="mute">No lessons yet.</td></tr>'; }
 }
 addEventListener('hashchange', route);
 load();
