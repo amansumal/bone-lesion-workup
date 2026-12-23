@@ -254,6 +254,36 @@ const DX = {
     want:{overall:['Aggressive']}, text:{},
     key:'Malignant tumours other than osteosarcoma, not named in BTXRD. Age narrows the list: Ewing sarcoma in children and young adults, chondrosarcoma in middle age, metastasis and myeloma after 40.', watch:''},
 };
+const XD = (name, mal, age, sites, loc, pos, margin, matrix, perio, key, watch) => ({name, mal, age, sites, want:{}, text:{loc, pos, margin, matrix, perio}, key, watch:watch || ''});
+Object.assign(DX, {
+  'osteoid osteoma': XD('Osteoid osteoma', false, '5–30; males more often', 'Cortex of the proximal femur and tibia; spine posterior elements', 'Diaphysis or metaphysis, in the cortex', 'Cortical', 'Small lucent nidus (under ~1.5 cm) with dense surrounding sclerosis', 'Nidus may hold a central dot of mineral', 'Solid cortical thickening', 'Night pain relieved by NSAIDs; thin-cut CT finds the nidus.', 'Spine lesions cause painful scoliosis, concave toward the nidus.'),
+  'osteoblastoma': XD('Osteoblastoma', false, '10–30', 'Spine posterior elements, sacrum; long bones less often', 'Posterior elements in the spine', 'Expansile', 'Well defined, often over 2 cm', 'Variable osteoid matrix', 'Usually none', 'Like a big osteoid osteoma (over 2 cm), often in the posterior elements.', 'Marked surrounding edema on MRI can make it look aggressive.'),
+  'parosteal osteosarcoma': XD('Parosteal osteosarcoma', true, '20–40s', 'Posterior distal femur', 'Metaphysis, on the surface', 'Surface', 'Lobulated, dense', 'Heavily ossified', 'None or minimal', 'Dense mass stuck to the posterior distal femur, wrapping the bone; may show a thin cleavage line.', 'Low grade: wide resection alone.'),
+  'periosteal osteosarcoma': XD('Periosteal osteosarcoma', true, 'Teens and 20s', 'Femoral or tibial diaphysis', 'Diaphysis, on the surface', 'Surface', 'Cortex thickened; marrow spared', 'Mostly chondroblastic', 'Spiculated, sunburst-like', 'Surface lesion of the shaft with spiculated periosteal bone.', ''),
+  'telangiectatic osteosarcoma': XD('Telangiectatic osteosarcoma', true, 'Teens and 20s', 'Distal femur, proximal tibia, humerus', 'Metaphysis', 'Central, expansile', 'Aggressive, permeative edges', 'Little or none: lytic', 'Often aggressive', 'Fluid-fluid levels like an ABC, but with thick nodular septa and a soft-tissue mass.', 'Always biopsy an apparent ABC.'),
+  'enchondroma': XD('Enchondroma', false, 'Any age, often 20–50', 'Hand phalanges, proximal humerus, distal femur', 'Metaphysis or diaphysis', 'Central', 'Well defined; scalloping under 2/3 of the cortex', 'Rings-and-arcs (chondroid)', 'None', 'Central chondroid lesion with no cortical destruction; often incidental.', 'Pain without a fracture suggests chondrosarcoma.'),
+  'chondroblastoma': XD('Chondroblastoma', false, '10–25, physes open', 'Distal femur, proximal tibia, proximal humerus, greater trochanter', 'Epiphysis or apophysis', 'Eccentric or central', 'Well defined with a thin sclerotic rim', 'Sometimes stippled chondroid', 'Occasionally solid', 'Epiphyseal lytic lesion in a skeletally immature patient.', 'Marked edema around it on MRI.'),
+  'chondromyxoid fibroma': XD('Chondromyxoid fibroma', false, '10–30', 'Proximal tibia most often', 'Metaphysis', 'Eccentric', 'Lobulated, bubbly, with a sclerotic rim', 'Usually none visible', 'None', 'Eccentric, lobulated metaphyseal lucency, classically the proximal tibia.', ''),
+  'periosteal chondroma': XD('Periosteal chondroma', false, 'Young adults', 'Proximal humerus, around the knee', 'Metaphysis, on the surface', 'Surface', 'Saucerizes the outer cortex with overhanging edges', 'May show chondroid', 'Buttress at the margins', 'Shallow surface lesion scalloping the cortex from outside.', ''),
+  'chondrosarcoma': XD('Chondrosarcoma', true, 'Over 40', 'Pelvis, proximal femur, proximal humerus, scapula', 'Metaphysis or diaphysis', 'Central', 'Deep endosteal scalloping, cortical thickening or breach', 'Rings-and-arcs (chondroid)', 'May be present', 'Chondroid lesion that is large, painful, proximal or eroding the cortex.', 'Conventional type does not respond to chemo or radiation.'),
+  'non-ossifying fibroma': XD('Non-ossifying fibroma', false, '5–15', 'Distal femur, distal and proximal tibia', 'Metaphysis', 'Eccentric, cortically based', 'Scalloped, bubbly, thin sclerotic rim', 'None', 'None', 'Eccentric cortical lucency with a sclerotic rim: a “don’t touch” lesion.', ''),
+  'fibrous dysplasia': XD('Fibrous dysplasia', false, 'Children and young adults', 'Proximal femur, ribs, skull, tibia', 'Diaphysis or metaphysis, often long', 'Central', 'Well defined, often with a rind', 'Ground glass', 'None', 'Long ground-glass lesion; shepherd’s crook deformity of the femur.', 'McCune-Albright when polyostotic with café-au-lait spots and endocrine problems.'),
+  'adamantinoma': XD('Adamantinoma', true, '20–40', 'Anterior tibial shaft', 'Diaphysis', 'Cortical, anterior', 'Multiple bubbly lucencies', 'None', 'Usually none', '“Soap-bubble” lesion of the anterior tibia in an adult.', 'Low-grade malignant: wide resection.'),
+  'aneurysmal bone cyst': XD('Aneurysmal bone cyst', false, '10–20', 'Metaphysis of long bones; spine posterior elements', 'Metaphysis', 'Eccentric, expansile', 'Thin shell, well defined', 'None', 'Usually none', 'Expansile lesion with fluid-fluid levels and thin septa.', 'Biopsy to exclude telangiectatic osteosarcoma.'),
+  'ewing sarcoma': XD('Ewing sarcoma', true, '5–25', 'Femur, pelvis, tibia, humerus', 'Diaphysis or metadiaphysis', 'Central', 'Permeative, moth-eaten', 'None', 'Lamellated (onion skin)', 'Permeative diaphyseal lesion in a child with a large soft-tissue mass.', 'Can mimic infection, with fever and raised inflammatory markers.'),
+  'multiple myeloma': XD('Multiple myeloma', true, 'Over 40', 'Spine, pelvis, skull, ribs, proximal long bones', 'Marrow-containing bones', 'Central', 'Punched out, no sclerotic rim', 'None', 'None', 'Multiple punched-out lytic lesions in an older adult.', 'Bone scan can be cold: use survey, low-dose CT, MRI or PET.'),
+  'lymphoma of bone': XD('Primary lymphoma of bone', true, 'Adults, wide range', 'Femur, pelvis, spine', 'Diaphysis or metaphysis', 'Central', 'Permeative; film can look near normal', 'None', 'Variable', 'Subtle film but extensive marrow disease on MRI, often with a soft-tissue mass.', ''),
+  'langerhans cell histiocytosis': XD('Langerhans cell histiocytosis', false, 'Under 20, usually 5–10', 'Skull, pelvis, femur, spine, ribs', 'Diaphysis in long bones', 'Central', 'Punched out, beveled edges in the skull', 'None', 'Can be lamellated', 'Punched-out skull lesions; vertebra plana in the spine.', 'Histology: Langerhans cells with grooved nuclei and eosinophils; CD1a positive.'),
+  'chordoma': XD('Chordoma', true, '40–70', 'Sacrum, skull base (clivus), mobile spine', 'Midline axial skeleton', 'Central, destructive', 'Lobulated', 'May contain calcification', 'None', 'Midline destructive mass, very bright on T2 MRI.', 'Histology: physaliferous (bubbly) cells; brachyury positive.'),
+  'vertebral hemangioma': XD('Vertebral hemangioma', false, 'Adults; often incidental', 'Thoracic and lumbar vertebral bodies', 'Vertebral body', 'Central', 'Well defined', 'Coarse vertical trabeculae', 'None', 'Corduroy stripes on X-ray, polka dots on CT; bright on T1 and T2.', 'A lesion dark on T1 is more worrying.'),
+  'bone metastasis': XD('Bone metastasis', true, 'Over 40', 'Spine, pelvis, proximal femur, humerus', 'Any; marrow-rich bones', 'Variable', 'Often ill defined', 'Lytic, blastic or mixed', 'Usually little', 'Destructive lesion in an adult over 40: metastasis until proven otherwise.', 'Expansile lytic lesions suggest renal or thyroid primaries.'),
+  'paget disease': XD('Paget’s disease', false, 'Over 50', 'Pelvis, femur, spine, skull, tibia', 'Starts at a bone end, spreads along the shaft', 'Whole bone', 'Lytic front then sclerosis', 'Coarse trabeculae, thick cortex', 'None', 'Enlarged bone with thick cortex and coarse trabeculae; cotton-wool skull.', 'New pain or lytic destruction: think Paget’s sarcoma.'),
+  'myositis ossificans': XD('Myositis ossificans', false, 'Young adults after trauma', 'Thigh, arm', 'Soft tissue', 'Separate from the cortex', 'Mature rim, immature center', 'Peripheral ossification', 'Not applicable', 'Zonal pattern: mature bone at the edge, the reverse of osteosarcoma.', 'Excise only once mature, if still symptomatic.'),
+  'heterotopic ossification': XD('Heterotopic ossification', false, 'After surgery or injury', 'Hip, elbow, shoulder', 'Soft tissue around a joint', 'Periarticular', 'Mature bone', 'Trabeculated bone', 'Not applicable', 'Mature bone in the soft tissue around a joint after arthroplasty, head or spinal cord injury.', 'Prophylaxis: indomethacin or single-dose radiation.'),
+  'bone infarct': XD('Bone infarct', false, 'Adults with risk factors', 'Distal femur, proximal tibia, femoral head', 'Metaphysis or diaphysis', 'Central', 'Serpiginous, dark rim on T1', 'Peripheral calcification', 'None', 'Serpiginous (geographic) margins, often multiple and symmetric.', 'Rarely, a pleomorphic sarcoma arises in an old infarct.'),
+  'melorheostosis': XD('Melorheostosis', false, 'Any age', 'One limb, following a sclerotome', 'Cortex along one side of a bone', 'Cortical', 'Flowing hyperostosis', 'Dense bone', 'Not applicable', 'Flowing cortical hyperostosis: “dripping candle wax.”', ''),
+  'tumoral calcinosis': XD('Tumoral calcinosis', false, 'Young adults (familial form)', 'Hips, shoulders, elbows', 'Soft tissue around a joint', 'Periarticular', 'Lobulated', 'Dense calcification', 'Not applicable', 'Lobulated calcified masses around joints; the bones themselves are normal.', 'Familial form has high phosphate.'),
+});
 const DX_ORDER = ['osteochondroma','multiple osteochondromas','simple bone cyst','giant cell tumor','osteofibroma','synovial osteochondroma','other bt','osteosarcoma','other mt'];
 
 /* ---------- storage ---------- */
@@ -280,7 +310,7 @@ async function putMany(store, items){
 const put = (store, v, k) => putMany(store, [[v,k]]);
 
 /* ---------- state ---------- */
-let cases = [], srs = new Map(), settings = {newPerDay:25}, newLog = {date:'', n:0}, credit = '';
+let extraCases = [], cases = [], srs = new Map(), settings = {newPerDay:25}, newLog = {date:'', n:0}, credit = '';
 let queue = [], cur = null, phase = 'front', marks = [], done = 0, verdictInfo = null, read = {}, dxPick = null;
 let zoom = 1, imgW = 0, imgH = 0, inverted = false;
 const today = () => new Date().toDateString();
@@ -306,6 +336,17 @@ async function load(){
           boxes:(c.b || []).filter(b => Array.isArray(b) && b.length === 4).map(b => b.map(Number)),
           polys:(c.p || []).filter(Array.isArray).map(p => p.map(Number))}));
       }
+    }
+  }catch(e){}
+  try{
+    const r = await fetch('extra/deck.json', {cache:'no-cache'});
+    if(r.ok){
+      const d = await r.json();
+      if(d.format === 'blw-extra-1' && Array.isArray(d.cases))
+        extraCases = d.cases.filter(c => c && typeof c.f === 'string' && /^[\w.\-]+$/.test(c.f) && DX[c.dx]).map(c => ({
+          id:'x:' + String(c.id || c.f), url:'extra/img/' + c.f, age:'', sex:'', bones:[String(c.site || '')].filter(Boolean), joints:[], views:[],
+          extra:true, modality:String(c.modality || ''), credit:String(c.credit || ''),
+          tumour:true, mal:!!c.malignant, dx:c.dx, boxes:[], polys:[]}));
     }
   }catch(e){}
   $('creditNote').textContent = credit;
@@ -362,6 +403,7 @@ function updateCounts(){
 
 /* ---------- study ---------- */
 function stemOf(c){
+  if(c.extra) return [c.modality, c.bones.join(', ')].filter(Boolean).join(' · ');
   const age = parseFloat(c.age), who = c.sex === 'F' ? (age < 18 ? 'girl' : 'woman') : c.sex === 'M' ? (age < 18 ? 'boy' : 'man') : 'patient';
   const a = Number.isFinite(age) ? `${Math.round(age)}-year-old ${who}` : who[0].toUpperCase() + who.slice(1);
   const site = [...c.bones, ...c.joints.map(j => j + ' joint')].join(', ');
@@ -546,7 +588,8 @@ $('restoreProg').onclick = async () => {
 
 /* ---------- reference ---------- */
 function renderRef(){
-  $('refCards').innerHTML = DX_ORDER.map(k => { const D = DX[k];
+  const XK = [...new Set(XU.flatMap(u => u.dx))].filter(k => !DX_ORDER.includes(k));
+  $('refCards').innerHTML = [...DX_ORDER, ...XK].map(k => { const D = DX[k];
     const items = [['Typical age', D.age], ['Sites', D.sites], ['Location', D.text.loc], ['Position', D.text.pos], ['Margins', D.text.margin], ['Matrix', D.text.matrix], ['Periosteal', D.text.perio]].filter(x => x[1]);
     return `<div class="card"><h3 style="margin:0 0 4px">${esc(D.name)} <span class="tag ${D.mal ? 'mal' : 'ben'}">${D.mal ? 'malignant' : 'benign'}</span></h3>
       <dl>${items.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="small" style="margin:10px 0 0">${esc(D.key)}${D.watch ? ' ' + esc(D.watch) : ''}</p></div>`; }).join('');
@@ -565,13 +608,27 @@ const UNITS = [
   {id:'spot', title:'Lesion or normal?', mode:'spot', dx:DX_ORDER,
     blurb:'Half of these films are normal. Learn the normal metaphysis, physis and cortex well enough that a subtle lesion stands out, then find it.'},
 ];
+const XU = [
+  {id:'x-bone', extra:true, title:'Bone-forming tumours', mode:'dx', dx:['osteoid osteoma','osteoblastoma','osteosarcoma','parosteal osteosarcoma','periosteal osteosarcoma','telangiectatic osteosarcoma'],
+    blurb:'Lesions that make bone or osteoid. Size and nidus separate osteoid osteoma from osteoblastoma; for osteosarcoma, where it sits (inside the bone or on its surface) and what it looks like on MRI decide the subtype.'},
+  {id:'x-cart', extra:true, title:'Cartilage tumours', mode:'dx', dx:['enchondroma','osteochondroma','chondroblastoma','chondromyxoid fibroma','periosteal chondroma','chondrosarcoma'],
+    blurb:'Rings-and-arcs matrix says cartilage. Then location decides: epiphysis (chondroblastoma), surface (osteochondroma, periosteal chondroma), eccentric metaphysis (CMF) or central (enchondroma vs chondrosarcoma, where pain and cortical change matter).'},
+  {id:'x-fib', extra:true, title:'Fibrous and cystic lesions', mode:'dx', dx:['non-ossifying fibroma','fibrous dysplasia','osteofibroma','adamantinoma','simple bone cyst','aneurysmal bone cyst','giant cell tumor'],
+    blurb:'Mostly benign lucent lesions. Eccentric vs central, ground glass, fluid levels on MRI, the anterior tibial cortex, and whether the growth plate has closed separate them.'},
+  {id:'x-round', extra:true, title:'Round cells, marrow and the spine', mode:'dx', dx:['ewing sarcoma','multiple myeloma','lymphoma of bone','langerhans cell histiocytosis','chordoma','vertebral hemangioma','bone metastasis'],
+    blurb:'Age is the strongest clue: Ewing and LCH in children, lymphoma across adulthood, myeloma, chordoma and metastasis after 40. Midline sacral or skull-base masses suggest chordoma.'},
+  {id:'x-mimic', extra:true, title:'Tumour mimics', mode:'dx', dx:['paget disease','myositis ossificans','heterotopic ossification','bone infarct','melorheostosis','tumoral calcinosis'],
+    blurb:'Things that look like tumours but are not. Ask whether the abnormality is in the bone or the soft tissue, and whether it is mature, serpiginous, flowing or lobulated.'},
+];
+UNITS.push(...XU);
 const unitById = id => UNITS.find(u => u.id === id) || UNITS[0];
 let lessonCfg = {examples:12, questions:10}, L = null, seen = {}, hist = [];
 const answerOf = (c, u) => u.mode === 'dx' ? c.dx : u.mode === 'bm' ? (c.mal ? 'Malignant' : 'Benign') : (c.tumour ? 'Lesion' : 'No lesion');
 const optionsOf = u => u.mode === 'dx' ? u.dx.map(d => [d, DX[d].name]) : u.mode === 'bm' ? [['Benign','Benign'],['Malignant','Malignant']] : [['Lesion','Lesion present'],['No lesion','No lesion']];
 const labelOf = (u, a) => (optionsOf(u).find(o => o[0] === a) || [a, a])[1];
-const caseById = id => cases.find(c => c.id === id);
+const caseById = id => cases.find(c => c.id === id) || extraCases.find(c => c.id === id);
 function groupsFor(u){
+  if(u.extra) return u.dx.map(d => extraCases.filter(c => c.dx === d));
   if(u.mode === 'dx') return u.dx.map(d => cases.filter(c => c.dx === d));
   if(u.mode === 'bm') return [cases.filter(c => c.tumour && !c.mal), cases.filter(c => c.tumour && c.mal)];
   return [cases.filter(c => c.tumour), cases.filter(c => !c.tumour)];
@@ -582,12 +639,21 @@ function pickBalanced(groups, n, avoid){
   while(out.length < n && g.some(x => x.length)){ const list = g[k++ % g.length]; if(list.length) out.push(list.shift()); }
   return shuffle(out);
 }
-async function newLesson(){
+async function newLesson(pick){
   const last = hist.length ? hist[hist.length - 1].unit : null;
-  const u = last ? UNITS[(UNITS.findIndex(x => x.id === last) + 1) % UNITS.length] : UNITS[0];
+  const avail = UNITS.filter(x => x.extra ? extraCases.length : cases.length);
+  let u = pick ? unitById(pick) : last ? avail[(avail.findIndex(x => x.id === last) + 1) % avail.length] : avail[0];
+  if(!u) u = avail[0];
   const groups = groupsFor(u), used = new Set();
-  const ex = pickBalanced(groups, lessonCfg.examples, used); ex.forEach(c => used.add(c.id));
-  const qz = pickBalanced(groups, lessonCfg.questions, used);
+  let ex, qz;
+  if(u.extra){
+    const rank = c => (/X-ray|CT/.test(c.modality) ? 0 : c.modality === 'MRI' ? 1 : 2) + Math.random() / 10;
+    ex = groups.map(g => g.slice().sort((a,b) => rank(a) - rank(b))[0]).filter(Boolean); ex.forEach(c => used.add(c.id));
+    qz = shuffle(groups.flat().filter(c => !used.has(c.id))).slice(0, lessonCfg.questions);
+  } else {
+    ex = pickBalanced(groups, lessonCfg.examples, used); ex.forEach(c => used.add(c.id));
+    qz = pickBalanced(groups, lessonCfg.questions, used);
+  }
   const now = Date.now(); [...ex, ...qz].forEach(c => seen[c.id] = now);
   await put('meta', seen, 'seen');
   L = {date:today(), unit:u.id, ex:ex.map(c => c.id), qz:qz.map(c => c.id), screen:'intro', i:0, answers:[], done:false, recorded:false};
@@ -631,12 +697,13 @@ class Viewer{
 }
 let LV = null, lPick = null, outlineOn = true;
 function caseFacts(c){
-  const D = c.dx ? DX[c.dx] : null, rows = [['Patient', stemOf(c)]];
+  const D = c.dx ? DX[c.dx] : null, rows = [[c.extra ? 'Film' : 'Patient', stemOf(c)]];
   if(D){
-    rows.push(['Where', (c.bones.concat(c.joints.map(j => j + ' joint')).join(', ') || 'see film') + '; outlined in coral']);
+    if(!c.extra) rows.push(['Where', (c.bones.concat(c.joints.map(j => j + ' joint')).join(', ') || 'see film') + (c.extra ? (c.modality ? '; ' + c.modality : '') : '; outlined in coral')]);
     if(D.text.loc) rows.push(['Location', D.text.loc]); if(D.text.margin) rows.push(['Margins', D.text.margin]);
     if(D.text.matrix) rows.push(['Matrix', D.text.matrix]); if(D.text.perio) rows.push(['Periosteal', D.text.perio]);
     rows.push(['Look for', D.key]);
+    if(c.extra){ if(D.watch) rows.push(['Also', D.watch]); rows.push(['Image', c.credit]); }
   } else rows.push(['Film', 'Normal: no lesion. Trace the cortex all the way round and compare the medullary pattern from end to end.']);
   return `<dl class="facts">${rows.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
 }
@@ -649,7 +716,7 @@ function showFilm(c, {outline, markable, marks, reveal}){
   $('lstage').hidden = false; $('ltools').hidden = false;
   if(!LV) LV = new Viewer($('lstage'));
   LV.markable = !!markable; LV.reveal = !!reveal; LV.showOutline = outline && outlineOn;
-  $('lOutline').hidden = !outline; $('lOutline').textContent = outlineOn ? 'Hide outline' : 'Show outline';
+  $('lOutline').hidden = !outline || (!c.polys.length && !c.boxes.length); $('lOutline').textContent = outlineOn ? 'Hide outline' : 'Show outline';
   LV.show(c, marks); LV.onMark = null;
   const nx = c.url; void nx;
 }
@@ -659,7 +726,7 @@ $('lOutline').onclick = () => { outlineOn = !outlineOn; if(LV){ LV.showOutline =
 
 async function renderLesson(){
   const P = $('lpanel');
-  if(!cases.length){ hideFilm(); $('lTitle').textContent = "Today's lesson"; setProgress(0); P.innerHTML = '<div class="card"><p class="mute" style="margin:0">No cases found. The images load from the <code>btxrd</code> folder of the site this page is hosted on.</p></div>'; return; }
+  if(!cases.length && !extraCases.length){ hideFilm(); $('lTitle').textContent = "Today's lesson"; setProgress(0); P.innerHTML = '<div class="card"><p class="mute" style="margin:0">No cases found. The images load from the <code>btxrd</code> folder of the site this page is hosted on.</p></div>'; return; }
   if(!L || (L.done && L.date !== today())) await newLesson();
   const u = unitById(L.unit), nE = L.ex.length, nQ = L.qz.length, total = 1 + nE + 1 + nQ;
   $('lTitle').textContent = u.title;
@@ -679,10 +746,13 @@ async function renderLesson(){
     } else cmp = '<ul><li>Follow the cortex all the way round each bone; a gap, bulge or extra outline is the commonest clue.</li><li>Compare the medullary pattern along the bone; a lucent or dense area that breaks it is suspicious.</li><li>Check the edges of the film and around the joints, where lesions hide.</li></ul>';
     P.innerHTML = `<div class="card"><p style="margin-top:0">${esc(u.blurb)}</p>${cmp}
       <p class="small mute">Summaries written for this app; check them against your own references.</p>
-      <div class="navrow"><button class="pri" id="lGo">Start: ${nE} worked examples</button></div></div>
+      <div class="navrow"><button class="pri" id="lGo">Start: ${nE} worked examples</button></div>
+      <div class="setrow"><label>Topic <select id="lTopic">${UNITS.filter(x => x.extra ? extraCases.length : cases.length).map(x => `<option value="${x.id}" ${x.id === u.id ? 'selected' : ''}>${esc(x.title)}${x.extra ? ' (CT, MRI, histology)' : ''}</option>`).join('')}</select></label></div>
+      ${u.extra ? '<p class="small mute" style="margin:8px 0 0">This topic uses a smaller set of images, so it shows one example per diagnosis and quizzes you on the rest. Lesion outlines are not available for these films.</p>' : ''}</div>
       <div class="card"><h3 style="margin-top:0">Lesson size</h3><p class="small mute" style="margin:0">Changes apply from the next lesson.</p>
       <div class="setrow"><label>Examples <input type="number" id="cfgEx" min="5" max="20" value="${lessonCfg.examples}"></label><label>Questions <input type="number" id="cfgQ" min="5" max="30" value="${lessonCfg.questions}"></label></div></div>`;
     $('lGo').onclick = async () => { L.screen = 'ex'; L.i = 0; await saveL(); renderLesson(); };
+    $('lTopic').onchange = async () => { await newLesson($('lTopic').value); renderLesson(); };
     $('cfgEx').onchange = $('cfgQ').onchange = async () => {
       lessonCfg.examples = Math.max(5, Math.min(20, +$('cfgEx').value || 12)); lessonCfg.questions = Math.max(5, Math.min(30, +$('cfgQ').value || 10));
       await put('meta', lessonCfg, 'lessonCfg');
@@ -713,7 +783,7 @@ async function renderLesson(){
     const c = caseById(L.qz[L.i]); if(!c){ L.answers[L.i] = {skip:true}; L.i++; if(L.i >= nQ) L.screen = 'summary'; await saveL(); return renderLesson(); }
     const a = L.answers[L.i], truth = answerOf(c, u);
     setProgress((2 + nE + L.i + (a ? 1 : 0)) / total, `Question ${L.i + 1} of ${nQ}`);
-    showFilm(c, {outline:!!a, markable:!a, marks:a ? a.marks : [], reveal:!!a});
+    showFilm(c, {outline:!!a, markable:!a && c.boxes.length > 0, marks:a ? a.marks : [], reveal:!!a});
     const nx = caseById(L.qz[L.i + 1]); if(nx) pre.src = nx.url;
     lPick = a ? a.pick : null;
     const opts = optionsOf(u).map(([v, label]) => {
@@ -727,7 +797,7 @@ async function renderLesson(){
         ${caseFacts(c)}<p class="small mute" style="margin:8px 0 0">${esc(where.trim())}</p></div>`;
     }
     P.innerHTML = `<div class="step"><p class="stem" style="margin:0">${esc(stemOf(c))}</p>
-      ${a ? '' : '<p class="small mute" style="margin:6px 0 0">Tap the film where you think the lesion is (optional), then choose.</p>'}
+      ${a ? '' : `<p class="small mute" style="margin:6px 0 0">${c.boxes.length ? 'Tap the film where you think the lesion is (optional), then choose.' : 'Choose the diagnosis.'}</p>`}
       <div class="opts" role="group" aria-label="Your answer">${opts}</div>${fb}
       <div class="navrow">${a ? `<button class="pri" id="lNext">${L.i + 1 < nQ ? 'Next question' : 'See your results'}</button>` : '<button class="pri" id="lSubmit" disabled>Check</button>'}</div></div>`;
     if(!a){

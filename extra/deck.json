@@ -1,0 +1,572 @@
+{
+"format": "blw-extra-1",
+"cases": [
+{
+"id": "x001",
+"f": "x001.jpg",
+"dx": "osteoid osteoma",
+"malignant": false,
+"modality": "CT",
+"site": "proximal femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x002",
+"f": "x002.jpg",
+"dx": "osteoid osteoma",
+"malignant": false,
+"modality": "CT",
+"site": "tibia",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x003",
+"f": "x003.jpg",
+"dx": "osteoblastoma",
+"malignant": false,
+"modality": "CT",
+"site": "sacrum",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x004",
+"f": "x004.jpg",
+"dx": "osteoblastoma",
+"malignant": false,
+"modality": "X-ray",
+"site": "spine",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x005",
+"f": "x005.jpg",
+"dx": "osteoblastoma",
+"malignant": false,
+"modality": "MRI",
+"site": "pelvis",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x006",
+"f": "x006.jpg",
+"dx": "osteosarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "proximal humerus",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x007",
+"f": "x007.jpg",
+"dx": "osteosarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "proximal humerus",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x008",
+"f": "x008.jpg",
+"dx": "osteosarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "proximal tibia",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x009",
+"f": "x009.jpg",
+"dx": "osteosarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "proximal tibia",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x010",
+"f": "x010.jpg",
+"dx": "osteosarcoma",
+"malignant": true,
+"modality": "MRI",
+"site": "proximal tibia",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x011",
+"f": "x011.jpg",
+"dx": "parosteal osteosarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "distal femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x012",
+"f": "x012.jpg",
+"dx": "parosteal osteosarcoma",
+"malignant": true,
+"modality": "CT",
+"site": "distal femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x013",
+"f": "x013.jpg",
+"dx": "parosteal osteosarcoma",
+"malignant": true,
+"modality": "MRI",
+"site": "distal femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x014",
+"f": "x014.jpg",
+"dx": "periosteal osteosarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x015",
+"f": "x015.jpg",
+"dx": "periosteal osteosarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x016",
+"f": "x016.jpg",
+"dx": "telangiectatic osteosarcoma",
+"malignant": true,
+"modality": "MRI",
+"site": "femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x017",
+"f": "x017.jpg",
+"dx": "telangiectatic osteosarcoma",
+"malignant": true,
+"modality": "MRI",
+"site": "distal femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x018",
+"f": "x018.jpg",
+"dx": "enchondroma",
+"malignant": false,
+"modality": "X-ray",
+"site": "proximal humerus",
+"credit": "“Enchondrom Humerus Roe01.jpg” by Hellerhoff, Wikimedia Commons, CC BY-SA 3.0"
+},
+{
+"id": "x019",
+"f": "x019.jpg",
+"dx": "osteochondroma",
+"malignant": false,
+"modality": "X-ray",
+"site": "distal femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x020",
+"f": "x020.jpg",
+"dx": "chondroblastoma",
+"malignant": false,
+"modality": "X-ray",
+"site": "proximal tibia",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x021",
+"f": "x021.jpg",
+"dx": "chondromyxoid fibroma",
+"malignant": false,
+"modality": "X-ray",
+"site": "proximal tibia",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x022",
+"f": "x022.jpg",
+"dx": "chondromyxoid fibroma",
+"malignant": false,
+"modality": "X-ray",
+"site": "proximal ulna",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x023",
+"f": "x023.jpg",
+"dx": "periosteal chondroma",
+"malignant": false,
+"modality": "X-ray",
+"site": "proximal tibia",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x024",
+"f": "x024.jpg",
+"dx": "chondrosarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x025",
+"f": "x025.jpg",
+"dx": "chondrosarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "proximal femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x026",
+"f": "x026.jpg",
+"dx": "non-ossifying fibroma",
+"malignant": false,
+"modality": "X-ray",
+"site": "distal tibia",
+"credit": "“NOF 1.jpg” by Hellerhoff, Wikimedia Commons, CC BY-SA 3.0"
+},
+{
+"id": "x027",
+"f": "x027.jpg",
+"dx": "fibrous dysplasia",
+"malignant": false,
+"modality": "X-ray",
+"site": "proximal femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x028",
+"f": "x028.jpg",
+"dx": "fibrous dysplasia",
+"malignant": false,
+"modality": "X-ray",
+"site": "tibia",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x029",
+"f": "x029.jpg",
+"dx": "osteofibroma",
+"malignant": false,
+"modality": "X-ray",
+"site": "tibia",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x030",
+"f": "x030.jpg",
+"dx": "adamantinoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "tibia",
+"credit": "“X-ray of adamantinoma of the tibia.jpg” by T-rex89, edited by Hellerhoff, Wikimedia Commons, CC BY-SA 4.0"
+},
+{
+"id": "x031",
+"f": "x031.jpg",
+"dx": "simple bone cyst",
+"malignant": false,
+"modality": "X-ray",
+"site": "proximal humerus",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x032",
+"f": "x032.jpg",
+"dx": "aneurysmal bone cyst",
+"malignant": false,
+"modality": "MRI",
+"site": "knee",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x033",
+"f": "x033.jpg",
+"dx": "aneurysmal bone cyst",
+"malignant": false,
+"modality": "MRI",
+"site": "forearm",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x034",
+"f": "x034.jpg",
+"dx": "giant cell tumor",
+"malignant": false,
+"modality": "X-ray",
+"site": "distal femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x035",
+"f": "x035.jpg",
+"dx": "giant cell tumor",
+"malignant": false,
+"modality": "X-ray",
+"site": "proximal tibia",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x036",
+"f": "x036.jpg",
+"dx": "giant cell tumor",
+"malignant": false,
+"modality": "CT",
+"site": "distal femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x037",
+"f": "x037.jpg",
+"dx": "ewing sarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "distal femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x038",
+"f": "x038.jpg",
+"dx": "ewing sarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x039",
+"f": "x039.jpg",
+"dx": "ewing sarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "humerus",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x040",
+"f": "x040.jpg",
+"dx": "ewing sarcoma",
+"malignant": true,
+"modality": "X-ray",
+"site": "tibia",
+"credit": "“Ewing sarcoma tibia child (cropped).jpg” by Michael Richardson, MD, Wikimedia Commons, CC BY-SA 3.0"
+},
+{
+"id": "x041",
+"f": "x041.jpg",
+"dx": "multiple myeloma",
+"malignant": true,
+"modality": "X-ray",
+"site": "femur",
+"credit": "“Left femur with myeloma.jpg” by Mikael Häggström, Wikimedia Commons, CC0"
+},
+{
+"id": "x042",
+"f": "x042.jpg",
+"dx": "lymphoma of bone",
+"malignant": true,
+"modality": "X-ray",
+"site": "pelvis",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x043",
+"f": "x043.jpg",
+"dx": "lymphoma of bone",
+"malignant": true,
+"modality": "MRI",
+"site": "lumbar spine",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x044",
+"f": "x044.jpg",
+"dx": "langerhans cell histiocytosis",
+"malignant": false,
+"modality": "X-ray",
+"site": "skull",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x045",
+"f": "x045.jpg",
+"dx": "langerhans cell histiocytosis",
+"malignant": false,
+"modality": "Histology",
+"site": "bone",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x046",
+"f": "x046.jpg",
+"dx": "chordoma",
+"malignant": true,
+"modality": "MRI",
+"site": "sacrum",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x047",
+"f": "x047.jpg",
+"dx": "chordoma",
+"malignant": true,
+"modality": "MRI",
+"site": "skull base",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x048",
+"f": "x048.jpg",
+"dx": "chordoma",
+"malignant": true,
+"modality": "Histology",
+"site": "sacrum",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x049",
+"f": "x049.jpg",
+"dx": "vertebral hemangioma",
+"malignant": false,
+"modality": "MRI",
+"site": "thoracic spine",
+"credit": "“Wirbelkoerperhaemangiom - MRT sagittal T1 T2 STIR.jpg” by Hellerhoff, Wikimedia Commons, CC BY-SA 3.0"
+},
+{
+"id": "x050",
+"f": "x050.jpg",
+"dx": "bone metastasis",
+"malignant": true,
+"modality": "CT",
+"site": "pelvis",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x051",
+"f": "x051.jpg",
+"dx": "bone metastasis",
+"malignant": true,
+"modality": "CT",
+"site": "lumbar spine",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x052",
+"f": "x052.jpg",
+"dx": "paget disease",
+"malignant": false,
+"modality": "X-ray",
+"site": "skull",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x053",
+"f": "x053.jpg",
+"dx": "paget disease",
+"malignant": false,
+"modality": "Histology",
+"site": "bone",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x054",
+"f": "x054.jpg",
+"dx": "myositis ossificans",
+"malignant": false,
+"modality": "X-ray",
+"site": "elbow",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x055",
+"f": "x055.jpg",
+"dx": "myositis ossificans",
+"malignant": false,
+"modality": "Ultrasound",
+"site": "thigh",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x056",
+"f": "x056.jpg",
+"dx": "heterotopic ossification",
+"malignant": false,
+"modality": "X-ray",
+"site": "hip",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x057",
+"f": "x057.jpg",
+"dx": "heterotopic ossification",
+"malignant": false,
+"modality": "X-ray",
+"site": "shoulder",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x058",
+"f": "x058.jpg",
+"dx": "bone infarct",
+"malignant": false,
+"modality": "MRI",
+"site": "knees",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x059",
+"f": "x059.jpg",
+"dx": "bone infarct",
+"malignant": false,
+"modality": "MRI",
+"site": "hips",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x060",
+"f": "x060.jpg",
+"dx": "melorheostosis",
+"malignant": false,
+"modality": "X-ray",
+"site": "hip and femur",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x061",
+"f": "x061.jpg",
+"dx": "melorheostosis",
+"malignant": false,
+"modality": "X-ray",
+"site": "toe",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x062",
+"f": "x062.jpg",
+"dx": "tumoral calcinosis",
+"malignant": false,
+"modality": "CT (3D)",
+"site": "hips",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+},
+{
+"id": "x063",
+"f": "x063.jpg",
+"dx": "tumoral calcinosis",
+"malignant": false,
+"modality": "X-ray",
+"site": "elbow",
+"credit": "Radiopaedia.org (contributor and case number to be added), CC BY-NC-SA 3.0"
+}
+]
+}
